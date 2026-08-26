@@ -74,46 +74,90 @@
         <!-- Primary Navigation -->
         <nav class="main-nav" id="primaryNavigation" aria-label="Primary navigation">
           <div class="nav-item-has-mega">
-            <a href="#product-universe" class="nav-link">Products ▾</a>
-            <!-- Mega Menu -->
-            <div class="mega-menu" id="megaMenu">
+            <button class="nav-link nav-mega-trigger" id="productsMenuTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="megaMenu">
+              <span>Products</span>
+              <span class="nav-mega-chevron" aria-hidden="true"></span>
+            </button>
+            <!-- Image-led product catalogue -->
+            <div class="mega-menu" id="megaMenu" aria-labelledby="productsMenuTrigger">
               <div class="container">
-                <div class="mega-menu-inner">
-                  <div>
-                    <h4 class="mega-col-title">Signs</h4>
-                    <ul class="mega-list">
-                      <li><a href="#service-finder">Coroplast Signs</a></li>
-                      <li><a href="#service-finder">Aluminum Signs</a></li>
-                      <li><a href="#product-universe">Lawn & Yard Signs</a></li>
-                      <li><a href="#service-finder">Vehicle Magnets</a></li>
-                    </ul>
+                <div class="mega-menu-frame">
+                  <div class="mega-menu-topline">
+                    <div>
+                      <span class="mega-eyebrow">Product catalogue</span>
+                      <p>Find the right format for the place your brand needs to show up.</p>
+                    </div>
+                    <a href="#product-universe" class="mega-overview-link">Explore all products <span aria-hidden="true">↗</span></a>
                   </div>
-                  <div>
-                    <h4 class="mega-col-title">Stickers & Decals</h4>
-                    <ul class="mega-list">
-                      <li><a href="#stickers-section">Custom Vinyl Stickers</a></li>
-                      <li><a href="#stickers-section">Printed Vinyl Graphics</a></li>
-                      <li><a href="#stickers-section">Cut Vinyl Decals</a></li>
-                      <li><a href="#stickers-section">Paper Product Labels</a></li>
-                    </ul>
-                  </div>
-                  <div>
-                    <h4 class="mega-col-title">Marketing Print</h4>
-                    <ul class="mega-list">
-                      <li><a href="#print-section">Business Cards</a></li>
-                      <li><a href="#print-section">Flyers & Brochures</a></li>
-                      <li><a href="#print-section">Postcards & Hangers</a></li>
-                      <li><a href="#print-section">Commercial Posters</a></li>
-                    </ul>
-                  </div>
-                  <div>
-                    <h4 class="mega-col-title">Banners & Displays</h4>
-                    <ul class="mega-list">
-                      <li><a href="#product-universe">Vinyl Banners</a></li>
-                      <li><a href="#product-universe">Retractable Banner Stands</a></li>
-                      <li><a href="#service-finder">Window Graphics</a></li>
-                      <li><a href="#product-universe">Custom Advertising</a></li>
-                    </ul>
+
+                  <div class="mega-menu-inner">
+                    <article class="mega-category">
+                      <a class="mega-category-visual" href="#service-finder" aria-label="Explore signs">
+                        <img src="assets/images/storefront.png" alt="Custom storefront signage" loading="lazy" decoding="async">
+                        <span class="mega-category-index">01</span>
+                      </a>
+                      <div class="mega-category-heading">
+                        <h3>Signs</h3>
+                        <span>Built to be noticed</span>
+                      </div>
+                      <ul class="mega-list">
+                        <li><a href="#service-finder">Coroplast Signs</a></li>
+                        <li><a href="#service-finder">Aluminum Signs</a></li>
+                        <li><a href="#product-universe">Lawn &amp; Yard Signs</a></li>
+                        <li><a href="#service-finder">Vehicle Magnets</a></li>
+                      </ul>
+                    </article>
+
+                    <article class="mega-category">
+                      <a class="mega-category-visual" href="#stickers-section" aria-label="Explore stickers and decals">
+                        <img src="assets/images/hero_stickers.png" alt="Custom printed stickers and decals" loading="lazy" decoding="async">
+                        <span class="mega-category-index">02</span>
+                      </a>
+                      <div class="mega-category-heading">
+                        <h3>Stickers &amp; Decals</h3>
+                        <span>Made to go anywhere</span>
+                      </div>
+                      <ul class="mega-list">
+                        <li><a href="#stickers-section">Custom Vinyl Stickers</a></li>
+                        <li><a href="#stickers-section">Printed Vinyl Graphics</a></li>
+                        <li><a href="#stickers-section">Cut Vinyl Decals</a></li>
+                        <li><a href="#stickers-section">Paper Product Labels</a></li>
+                      </ul>
+                    </article>
+
+                    <article class="mega-category">
+                      <a class="mega-category-visual" href="#print-section" aria-label="Explore marketing print">
+                        <img src="assets/images/print_marketing.png" alt="Business cards and marketing print" loading="lazy" decoding="async">
+                        <span class="mega-category-index">03</span>
+                      </a>
+                      <div class="mega-category-heading">
+                        <h3>Marketing Print</h3>
+                        <span>Details people keep</span>
+                      </div>
+                      <ul class="mega-list">
+                        <li><a href="#print-section">Business Cards</a></li>
+                        <li><a href="#print-section">Flyers &amp; Brochures</a></li>
+                        <li><a href="#print-section">Postcards &amp; Hangers</a></li>
+                        <li><a href="#print-section">Commercial Posters</a></li>
+                      </ul>
+                    </article>
+
+                    <article class="mega-category">
+                      <a class="mega-category-visual" href="#product-universe" aria-label="Explore banners and displays">
+                        <img src="assets/images/hero_banner.png" alt="Large-format banner display" loading="lazy" decoding="async">
+                        <span class="mega-category-index">04</span>
+                      </a>
+                      <div class="mega-category-heading">
+                        <h3>Banners &amp; Displays</h3>
+                        <span>Big-format visibility</span>
+                      </div>
+                      <ul class="mega-list">
+                        <li><a href="#product-universe">Vinyl Banners</a></li>
+                        <li><a href="#product-universe">Retractable Banner Stands</a></li>
+                        <li><a href="#service-finder">Window Graphics</a></li>
+                        <li><a href="#product-universe">Custom Advertising</a></li>
+                      </ul>
+                    </article>
                   </div>
                 </div>
               </div>
@@ -1166,7 +1210,11 @@
         <div class="footer-hero-cta-wrap">
           <a href="#quoteModal" class="footer-project-cta btn-trigger-quote" data-footer-magnetic>
             <span class="cta-text">Start a Project</span>
-            <span class="cta-arrow-icon">→</span>
+            <span class="cta-arrow-badge">
+              <svg class="cta-arrow-svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 8h10M9 4l4 4-4 4"/>
+              </svg>
+            </span>
           </a>
         </div>
       </div>
@@ -1177,18 +1225,15 @@
         <!-- BRAND AREA -->
         <div class="footer-brand-col">
           <a href="index.html" class="footer-logo-brand" aria-label="AnySigns AG Design Home">
-            <div class="footer-logo-icon">
-              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-                <path d="M12 2L2 26H8.5L10.5 20H18.5L13.5 8L12 2Z" fill="#FFFFFF"/>
-                <path d="M20 26L14 11.5L17.5 3L30 26H20Z" fill="#CF2027"/>
-              </svg>
-            </div>
-            <div class="footer-logo-meta">
-              <div class="footer-brand-name">AG DESIGN</div>
-              <div class="footer-brand-services">Signs • Print • Design</div>
-              <div class="footer-brand-tagline">We Print on Everything</div>
-            </div>
+            <img src="assets/images/logo.png" alt="AG DESIGN — WE PRINT ON EVERYTHING" class="footer-navbar-matched-logo" decoding="async">
           </a>
+          <p class="footer-brand-bio">
+            Canadian printing studio delivering high-impact signs, vinyl decals, and custom displays built to get your business noticed.
+          </p>
+          <div class="footer-brand-badge">
+            <span class="badge-pulse"></span>
+            Crafted in Ontario • Est. 2001
+          </div>
         </div>
 
         <!-- NAV GROUP 1: PRODUCTS -->
@@ -1207,9 +1252,9 @@
         <div class="footer-nav-col">
           <h3 class="footer-col-heading">Company</h3>
           <ul class="footer-nav-list">
-            <li><a href="#trust">About</a></li>
+            <li><a href="#trust">About Us</a></li>
             <li><a href="#case-studies">Our Work</a></li>
-            <li><a href="#quoteModal" class="btn-trigger-quote">Contact</a></li>
+            <li><a href="#quoteModal" class="btn-trigger-quote">Contact Us</a></li>
           </ul>
         </div>
 
@@ -1230,15 +1275,24 @@
           <div class="footer-contact-block">
             <div class="contact-meta-row">
               <span class="contact-label">Phone</span>
-              <a href="tel:18002697446" class="contact-value">1-800-ANYSIGNS (269-7446)</a>
+              <a href="tel:18002697446" class="contact-value">
+                <svg class="contact-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                1-800-ANYSIGNS (269-7446)
+              </a>
             </div>
             <div class="contact-meta-row">
               <span class="contact-label">Email</span>
-              <a href="mailto:info@anysigns.ca" class="contact-value">info@anysigns.ca</a>
+              <a href="mailto:info@anysigns.ca" class="contact-value">
+                <svg class="contact-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                info@anysigns.ca
+              </a>
             </div>
             <div class="contact-meta-row">
               <span class="contact-label">Location</span>
-              <span class="contact-value">Ontario, Canada • Verified location</span>
+              <span class="contact-value location-val">
+                <svg class="contact-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Ontario, Canada • Verified studio
+              </span>
             </div>
           </div>
         </div>
@@ -1284,11 +1338,6 @@
             </svg>
           </a>
         </div>
-
-        <button class="footer-scroll-top" id="footerScrollTop" type="button" aria-label="Return to the top of the page">
-          <span class="footer-scroll-top-ring" aria-hidden="true"></span>
-          <span class="footer-scroll-top-arrow" aria-hidden="true">↑</span>
-        </button>
       </div>
 
     </div>

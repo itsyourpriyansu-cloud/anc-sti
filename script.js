@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStatsCounter();
   initHeaderScrollState();
   initMobileNavigation();
+  initMegaMenu();
   initServiceExplorer();
   initCampaignPosterGallery();
   initTestimonialSlider();
@@ -711,6 +712,13 @@ function initMobileNavigation() {
     menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
     menuButton.textContent = isOpen ? '×' : '☰';
     document.documentElement.classList.toggle('mobile-nav-open', isOpen);
+
+    if (!isOpen) {
+      const megaItem = navigation.querySelector('.nav-item-has-mega');
+      const megaTrigger = document.getElementById('productsMenuTrigger');
+      megaItem?.classList.remove('is-open');
+      megaTrigger?.setAttribute('aria-expanded', 'false');
+    }
   };
 
   menuButton.addEventListener('click', () => {
@@ -731,6 +739,60 @@ function initMobileNavigation() {
   window.matchMedia('(min-width: 769px)').addEventListener('change', (event) => {
     if (event.matches) setMenuState(false);
   });
+}
+
+/* --------------------------------------------------------------------------
+   07C. RESPONSIVE PRODUCT MEGA MENU
+   -------------------------------------------------------------------------- */
+function initMegaMenu() {
+  const menuItem = document.querySelector('.nav-item-has-mega');
+  const trigger = document.getElementById('productsMenuTrigger');
+  const menu = document.getElementById('megaMenu');
+  if (!menuItem || !trigger || !menu) return;
+
+  const desktopQuery = window.matchMedia('(min-width: 769px)');
+
+  const setMenuState = (isOpen) => {
+    menuItem.classList.toggle('is-open', isOpen);
+    trigger.setAttribute('aria-expanded', String(isOpen));
+  };
+
+  trigger.addEventListener('click', () => {
+    setMenuState(trigger.getAttribute('aria-expanded') !== 'true');
+  });
+
+  menuItem.addEventListener('pointerenter', () => {
+    if (desktopQuery.matches) setMenuState(true);
+  });
+
+  menuItem.addEventListener('pointerleave', () => {
+    if (desktopQuery.matches && !menu.contains(document.activeElement)) {
+      setMenuState(false);
+    }
+  });
+
+  menuItem.addEventListener('focusin', () => {
+    if (desktopQuery.matches) setMenuState(true);
+  });
+
+  menuItem.addEventListener('focusout', (event) => {
+    if (desktopQuery.matches && !menuItem.contains(event.relatedTarget)) {
+      setMenuState(false);
+    }
+  });
+
+  document.addEventListener('pointerdown', (event) => {
+    if (!menuItem.contains(event.target)) setMenuState(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
+      setMenuState(false);
+      trigger.focus();
+    }
+  });
+
+  desktopQuery.addEventListener('change', () => setMenuState(false));
 }
 
 /* --------------------------------------------------------------------------
