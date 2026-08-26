@@ -750,49 +750,40 @@ function initMegaMenu() {
   const menu = document.getElementById('megaMenu');
   if (!menuItem || !trigger || !menu) return;
 
-  const desktopQuery = window.matchMedia('(min-width: 769px)');
-
   const setMenuState = (isOpen) => {
     menuItem.classList.toggle('is-open', isOpen);
+    trigger.classList.toggle('active', isOpen);
     trigger.setAttribute('aria-expanded', String(isOpen));
   };
 
-  trigger.addEventListener('click', () => {
-    setMenuState(trigger.getAttribute('aria-expanded') !== 'true');
+  // Click trigger to toggle menu state
+  trigger.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const currentlyOpen = menuItem.classList.contains('is-open');
+    setMenuState(!currentlyOpen);
   });
 
-  menuItem.addEventListener('pointerenter', () => {
-    if (desktopQuery.matches) setMenuState(true);
-  });
-
-  menuItem.addEventListener('pointerleave', () => {
-    if (desktopQuery.matches && !menu.contains(document.activeElement)) {
+  // Close when clicking any navigation link inside mega menu
+  menu.addEventListener('click', (event) => {
+    if (event.target.closest('a[href]')) {
       setMenuState(false);
     }
   });
 
-  menuItem.addEventListener('focusin', () => {
-    if (desktopQuery.matches) setMenuState(true);
-  });
-
-  menuItem.addEventListener('focusout', (event) => {
-    if (desktopQuery.matches && !menuItem.contains(event.relatedTarget)) {
+  // Close on document click outside mega menu item
+  document.addEventListener('click', (event) => {
+    if (!menuItem.contains(event.target)) {
       setMenuState(false);
     }
   });
 
-  document.addEventListener('pointerdown', (event) => {
-    if (!menuItem.contains(event.target)) setMenuState(false);
-  });
-
+  // Close on Escape key press
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
+    if (event.key === 'Escape' && menuItem.classList.contains('is-open')) {
       setMenuState(false);
       trigger.focus();
     }
   });
-
-  desktopQuery.addEventListener('change', () => setMenuState(false));
 }
 
 /* --------------------------------------------------------------------------
@@ -2020,296 +2011,77 @@ function initEditorialStoryMotion() {
 }
 
 /* --------------------------------------------------------------------------
-   22. ELECTION 2026 CTA + FOOTER GSAP & SCROLLTRIGGER SYSTEM
+   22. MINIMAL CLOSING CTA + FOOTER REVEAL
    -------------------------------------------------------------------------- */
 function initElectionFooterSystem() {
-  const ctaSection = document.getElementById('election-cta');
-  const campaignPanel = document.getElementById('electionCampaignPanel');
-  const imageStage = document.getElementById('electionImageStage');
-  const footerSection = document.getElementById('siteFooter');
+  const footer = document.getElementById('siteFooter');
+  const closingCta = footer?.querySelector('.footer-closing-cta');
+  const footerCore = footer?.querySelector('.footer-core');
+  const footerBase = footer?.querySelector('.footer-base');
+  const visualImage = footer?.querySelector('.footer-cta-visual img');
 
-  if (!ctaSection || !campaignPanel || !footerSection) return;
+  if (!footer || !closingCta || typeof gsap === 'undefined') return;
 
-  // Check if GSAP and ScrollTrigger are available
-  if (typeof gsap === 'undefined') return;
-  if (typeof ScrollTrigger !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger);
-  }
-
-  // Check for reduced motion preference
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hasCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+  if (typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
 
-  /* --------------------------------------------------
-     0. CINEMATIC FOOTER POINTER, MAGNETIC CTA & PROGRESS
-     -------------------------------------------------- */
-  const footerMedia = footerSection.querySelector('.footer-cinematic-media img');
-  const footerMagneticCta = footerSection.querySelector('[data-footer-magnetic]');
-  const footerScrollTop = document.getElementById('footerScrollTop');
+  const revealGroup = (items, trigger, options = {}) => {
+    if (!items.length) return;
 
-  if (!prefersReducedMotion && !hasCoarsePointer) {
-    const pointerTarget = { x: 50, y: 50 };
-    const pointerCurrent = { x: 50, y: 50 };
-    let pointerFrame = null;
-    let pointerInside = false;
-
-    const renderFooterPointer = () => {
-      pointerCurrent.x += (pointerTarget.x - pointerCurrent.x) * 0.075;
-      pointerCurrent.y += (pointerTarget.y - pointerCurrent.y) * 0.075;
-      footerSection.style.setProperty('--footer-mx', `${pointerCurrent.x.toFixed(2)}%`);
-      footerSection.style.setProperty('--footer-my', `${pointerCurrent.y.toFixed(2)}%`);
-
-      const stillMoving = Math.abs(pointerTarget.x - pointerCurrent.x) > 0.08 ||
-        Math.abs(pointerTarget.y - pointerCurrent.y) > 0.08;
-      if (pointerInside || stillMoving) {
-        pointerFrame = requestAnimationFrame(renderFooterPointer);
-      } else {
-        pointerFrame = null;
-      }
-    };
-
-    footerSection.addEventListener('pointermove', (event) => {
-      const rect = footerSection.getBoundingClientRect();
-      pointerTarget.x = ((event.clientX - rect.left) / rect.width) * 100;
-      pointerTarget.y = ((event.clientY - rect.top) / rect.height) * 100;
-      pointerInside = true;
-      if (!pointerFrame) pointerFrame = requestAnimationFrame(renderFooterPointer);
-    }, { passive: true });
-
-    footerSection.addEventListener('pointerleave', () => {
-      pointerInside = false;
-      pointerTarget.x = 50;
-      pointerTarget.y = 50;
-      if (!pointerFrame) pointerFrame = requestAnimationFrame(renderFooterPointer);
-    });
-
-    if (footerMagneticCta) {
-      footerMagneticCta.addEventListener('pointermove', (event) => {
-        const rect = footerMagneticCta.getBoundingClientRect();
-        const x = Math.max(-9, Math.min(9, (event.clientX - rect.left - rect.width / 2) * 0.075));
-        const y = Math.max(-7, Math.min(7, (event.clientY - rect.top - rect.height / 2) * 0.075));
-        footerMagneticCta.style.setProperty('--footer-magnetic-x', `${x.toFixed(2)}px`);
-        footerMagneticCta.style.setProperty('--footer-magnetic-y', `${y.toFixed(2)}px`);
-      }, { passive: true });
-
-      footerMagneticCta.addEventListener('pointerleave', () => {
-        footerMagneticCta.style.setProperty('--footer-magnetic-x', '0px');
-        footerMagneticCta.style.setProperty('--footer-magnetic-y', '0px');
-      });
+    if (prefersReducedMotion || typeof ScrollTrigger === 'undefined') {
+      gsap.set(items, { opacity: 1, y: 0 });
+      return;
     }
-  }
 
-  if (footerScrollTop) {
-    const updateFooterProgress = () => {
-      const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const progress = Math.min(1, Math.max(0, window.scrollY / scrollable));
-      footerScrollTop.style.setProperty('--footer-scroll-progress', `${(progress * 360).toFixed(2)}deg`);
-    };
-
-    footerScrollTop.addEventListener('click', () => {
-      if (window.lenis) {
-        window.lenis.scrollTo(0, { duration: 1.15 });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    gsap.fromTo(items,
+      { opacity: 0, y: options.distance || 26 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: options.duration || 0.8,
+        stagger: options.stagger || 0.08,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger,
+          start: options.start || 'top 78%',
+          toggleActions: 'play none none reverse'
+        }
       }
-    });
+    );
+  };
 
-    window.addEventListener('scroll', updateFooterProgress, { passive: true });
-    updateFooterProgress();
+  revealGroup(
+    Array.from(closingCta.querySelectorAll('[data-footer-reveal]')),
+    closingCta,
+    { distance: 32, duration: 0.9, stagger: 0.12 }
+  );
+
+  if (footerCore) {
+    revealGroup(
+      Array.from(footerCore.querySelectorAll('[data-footer-reveal]')),
+      footerCore,
+      { distance: 22, duration: 0.7, stagger: 0.08, start: 'top 84%' }
+    );
   }
 
-  if (footerMedia && typeof ScrollTrigger !== 'undefined' && !prefersReducedMotion) {
-    gsap.fromTo(footerMedia,
-      { yPercent: -3, scale: 1.08 },
+  if (footerBase) {
+    revealGroup([footerBase], footerBase, {
+      distance: 14,
+      duration: 0.6,
+      start: 'top 92%'
+    });
+  }
+
+  if (visualImage && !prefersReducedMotion && typeof ScrollTrigger !== 'undefined') {
+    gsap.fromTo(visualImage,
+      { yPercent: -3 },
       {
         yPercent: 3,
-        scale: 1.03,
         ease: 'none',
         scrollTrigger: {
-          trigger: footerSection,
+          trigger: closingCta,
           start: 'top bottom',
-          end: 'bottom bottom',
-          scrub: true
-        }
-      }
-    );
-  }
-
-  /* --------------------------------------------------
-     A. ELECTION CTA ENTRANCE ANIMATION
-     -------------------------------------------------- */
-  const ctaTl = gsap.timeline({
-    scrollTrigger: {
-      trigger: ctaSection,
-      start: 'top 75%',
-      toggleActions: 'play none none reverse'
-    }
-  });
-
-  if (prefersReducedMotion) {
-    ctaTl.to(campaignPanel, { opacity: 1, duration: 0.6 });
-  } else {
-    // 1. Red Campaign panel rises from y: 70 & vertical clip-path reveal
-    ctaTl.fromTo(campaignPanel, 
-      { 
-        y: 70, 
-        opacity: 0,
-        clipPath: 'polygon(32px 0%, 100% 0%, 100% 0%, 0% 0%, 0% 32px)' 
-      },
-      { 
-        y: 0, 
-        opacity: 1,
-        clipPath: 'polygon(32px 0%, 100% 0%, 100% 100%, 0% 100%, 0% 32px)', 
-        duration: 1.0, 
-        ease: 'power3.out' 
-      }
-    );
-
-    // 2. Headline lines reveal upward
-    const headlineLines = ctaSection.querySelectorAll('.headline-line');
-    if (headlineLines.length > 0) {
-      ctaTl.fromTo(headlineLines,
-        { yPercent: 110, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 0.75, ease: 'power3.out', stagger: 0.08 },
-        '-=0.7'
-      );
-    }
-
-    // 3. CTA buttons fade upward
-    const actionRow = ctaSection.querySelector('.election-actions-row');
-    if (actionRow) {
-      ctaTl.fromTo(actionRow,
-        { y: 24, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.75, ease: 'power3.out' },
-        '-=0.55'
-      );
-    }
-
-    // 4. Campaign image enters slightly later from the right
-    if (imageStage) {
-      ctaTl.fromTo(imageStage,
-        { x: 70, opacity: 0 },
-        { x: 0, opacity: 1, duration: 1.1, ease: 'power3.out' },
-        '-=0.85'
-      );
-    }
-  }
-
-  /* --------------------------------------------------
-     B. CTA → FOOTER SIGNATURE PINNING/SLIDING TRANSITION
-     "One printed sheet sliding away to reveal the next sheet underneath"
-     -------------------------------------------------- */
-  if (typeof ScrollTrigger !== 'undefined' && !prefersReducedMotion) {
-    // Only apply scrubbed sliding animation on desktop screens (> 768px)
-    ScrollTrigger.matchMedia({
-      "(min-width: 769px)": function() {
-        gsap.to(campaignPanel, {
-          y: -110,
-          scale: 0.985,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: ctaSection,
-            start: 'bottom 85%',
-            end: 'bottom 20%',
-            scrub: true
-          }
-        });
-
-        // Subtle lift for overflowing image as sheet pulls up
-        if (imageStage) {
-          gsap.to(imageStage, {
-            y: -35,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: ctaSection,
-              start: 'bottom 85%',
-              end: 'bottom 20%',
-              scrub: true
-            }
-          });
-        }
-      }
-    });
-  }
-
-  /* --------------------------------------------------
-     C. FOOTER SEQUENTIAL REVEAL ANIMATION
-     -------------------------------------------------- */
-  const footerTl = gsap.timeline({
-    scrollTrigger: {
-      trigger: footerSection,
-      start: 'top 75%',
-      toggleActions: 'play none none reverse'
-    }
-  });
-
-  if (prefersReducedMotion) {
-    footerTl.to(footerSection, { opacity: 1, duration: 0.6 });
-  } else {
-    // 1. Quiet context row sets the scene
-    const contextItems = footerSection.querySelectorAll('.footer-context-row > span');
-    if (contextItems.length > 0) {
-      footerTl.fromTo(contextItems,
-        { y: 12, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out', stagger: 0.07 }
-      );
-    }
-
-    // 2. Hero headline lines reveal upward through mask
-    const heroLines = footerSection.querySelectorAll('.hero-line');
-    if (heroLines.length > 0) {
-      footerTl.fromTo(heroLines,
-        { yPercent: 110, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 0.95, ease: 'power3.out', stagger: 0.1 },
-        '-=0.25'
-      );
-    }
-
-    // 3. Footer hero CTA link reveal
-    const heroCta = footerSection.querySelector('.footer-project-cta');
-    if (heroCta) {
-      footerTl.fromTo(heroCta,
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' },
-        '-=0.6'
-      );
-    }
-
-    // 4. Navigation groups animate as complete units
-    const navCols = footerSection.querySelectorAll('.footer-brand-col, .footer-nav-col');
-    if (navCols.length > 0) {
-      footerTl.fromTo(navCols,
-        { y: 22, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out', stagger: 0.07 },
-        '-=0.45'
-      );
-    }
-
-    // 5. Social icons and return control scale in
-    const socialIcons = footerSection.querySelectorAll('.footer-social-icon, .footer-scroll-top');
-    if (socialIcons.length > 0) {
-      footerTl.fromTo(socialIcons,
-        { scale: 0.85, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.5)', stagger: 0.05 },
-        '-=0.3'
-      );
-    }
-  }
-
-  /* --------------------------------------------------
-     D. LARGE SUBLIMINAL BACKGROUND WORD (ANYSIGNS) HORIZONTAL SCRUB
-     -------------------------------------------------- */
-  const watermark = document.getElementById('footerSubliminalWatermark');
-  if (watermark && typeof ScrollTrigger !== 'undefined' && !prefersReducedMotion) {
-    gsap.fromTo(watermark,
-      { x: '-52%' },
-      {
-        x: '-48%',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: footerSection,
-          start: 'top bottom',
-          end: 'bottom bottom',
+          end: 'bottom top',
           scrub: true
         }
       }
