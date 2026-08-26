@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "node scripts/clean-dist.mjs && vite build && node scripts/build-static-worker.mjs"
   },
   "devDependencies": {
     "@openai/sites-vite-plugin": "0.2.0",
