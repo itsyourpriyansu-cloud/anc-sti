@@ -573,23 +573,57 @@ function initModalsAndDrawers() {
    03. FAQ ACCORDION
    -------------------------------------------------------------------------- */
 function initFaqAccordion() {
-  const faqItems = document.querySelectorAll('.faq-item');
+  const faqItems = document.querySelectorAll('.faq-item, .faq-modern-item');
 
-  faqItems.forEach(item => {
-    const trigger = item.querySelector('.faq-trigger');
+  const getParts = (item) => ({
+    trigger: item.querySelector('.faq-trigger, .faq-modern-trigger'),
+    content: item.querySelector('.faq-content, .faq-modern-content')
+  });
+
+  const setItemState = (item, isOpen) => {
+    const { trigger, content } = getParts(item);
+    if (!trigger || !content) return;
+
+    item.classList.toggle('is-open', isOpen);
+    trigger.setAttribute('aria-expanded', String(isOpen));
+    content.style.maxHeight = isOpen ? `${content.scrollHeight}px` : '0px';
+  };
+
+  faqItems.forEach((item, index) => {
+    const { trigger, content } = getParts(item);
+    if (!trigger || !content) return;
+
+    const triggerId = trigger.id || `faq-trigger-${index + 1}`;
+    const contentId = content.id || `faq-panel-${index + 1}`;
+    trigger.id = triggerId;
+    trigger.setAttribute('aria-controls', contentId);
+    content.id = contentId;
+    content.setAttribute('role', 'region');
+    content.setAttribute('aria-labelledby', triggerId);
+    setItemState(item, item.classList.contains('is-open'));
+
     trigger.addEventListener('click', () => {
       const isOpen = item.classList.contains('is-open');
-      
-      // Close all other items
+
       faqItems.forEach(otherItem => {
-        otherItem.classList.remove('is-open');
+        if (otherItem !== item) setItemState(otherItem, false);
       });
 
-      if (!isOpen) {
-        item.classList.add('is-open');
-      }
+      setItemState(item, !isOpen);
+
+      window.setTimeout(() => {
+        if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+      }, 460);
     });
   });
+
+  window.addEventListener('resize', () => {
+    faqItems.forEach(item => {
+      if (!item.classList.contains('is-open')) return;
+      const { content } = getParts(item);
+      if (content) content.style.maxHeight = `${content.scrollHeight}px`;
+    });
+  }, { passive: true });
 }
 
 /* --------------------------------------------------------------------------
@@ -930,42 +964,25 @@ function initServiceExplorer() {
       stagger: 0.02
     }, 0);
 
-    // 2. Reveal Image
-    let newImg = document.createElement('img');
-    newImg.src = data.image;
-    newImg.alt = data.alt;
-    newImg.className = 'service-active-img new-incoming-img';
-    newImg.style.position = 'absolute';
-    newImg.style.inset = '0';
-    newImg.style.width = '100%';
-    newImg.style.height = '100%';
-    newImg.style.objectFit = 'cover';
-    newImg.style.zIndex = '2';
-    
-    gsap.set(newImg, {
-      clipPath: 'inset(0 0 0 100%)',
-      scale: 1.04
-    });
-
-    if (imgContainer) {
-      imgContainer.appendChild(newImg);
-    }
-
-    tl.to(newImg, {
-      clipPath: 'inset(0 0 0 0%)',
-      scale: 1,
-      duration: 0.65,
-      ease: 'power3.inOut',
-      onComplete: () => {
-        if (imgEl) {
+    // 2. Smooth Image Crossfade Update
+    if (imgEl) {
+      gsap.to(imgEl, {
+        opacity: 0.2,
+        scale: 0.98,
+        duration: 0.22,
+        ease: 'power2.in',
+        onComplete: () => {
           imgEl.src = data.image;
           imgEl.alt = data.alt;
+          gsap.to(imgEl, {
+            opacity: 1,
+            scale: 1,
+            duration: 0.38,
+            ease: 'power2.out'
+          });
         }
-        if (newImg && newImg.parentNode) {
-          newImg.parentNode.removeChild(newImg);
-        }
-      }
-    }, 0.15);
+      });
+    }
 
     // 3. Update copy text values mid-timeline
     tl.add(() => {
@@ -1093,9 +1110,9 @@ function initServiceExplorer() {
 
     if (showcasePanel) {
       entranceTl.fromTo(showcasePanel,
-        { clipPath: 'inset(0 0 100% 0)' },
-        { clipPath: 'inset(0 0 0% 0)', duration: 0.95, ease: 'power3.inOut' },
-        0.4
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity,clipPath' },
+        0.3
       );
     }
   }
@@ -1140,7 +1157,9 @@ function initCampaignPosterGallery() {
   // Calculate card scroll step distance
   const getScrollStep = () => {
     const cardRect = cards[0].getBoundingClientRect();
-    return cardRect.width + 24;
+    const trackStyles = window.getComputedStyle(track);
+    const gap = Number.parseFloat(trackStyles.columnGap || trackStyles.gap) || 0;
+    return cardRect.width + gap;
   };
 
   // Active Index & Button State Update Function
@@ -1690,8 +1709,11 @@ function initCaseStudiesGallery() {
 
   if (cards.length === 0) return;
 
-  // Initial Stagger Entrance Animation with GSAP ScrollTrigger
-  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reveal once, then release inline transforms so active/neighbor card states
+  // remain owned by CSS during scrolling and pointer interaction.
+  if (!prefersReducedMotion && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     gsap.fromTo(cards, 
       { y: 40, opacity: 0 },
       {
@@ -1700,10 +1722,13 @@ function initCaseStudiesGallery() {
         duration: 0.8,
         stagger: 0.08,
         ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        onComplete: updateCarouselState,
         scrollTrigger: {
           trigger: section,
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
+          start: 'top 88%',
+          once: true,
+          invalidateOnRefresh: true
         }
       }
     );
@@ -1759,7 +1784,17 @@ function initCaseStudiesGallery() {
     });
   }
 
-  viewport.addEventListener('scroll', updateCarouselState, { passive: true });
+  let stateFrame = null;
+  const requestCarouselUpdate = () => {
+    if (stateFrame) return;
+    stateFrame = requestAnimationFrame(() => {
+      stateFrame = null;
+      updateCarouselState();
+    });
+  };
+
+  viewport.addEventListener('scroll', requestCarouselUpdate, { passive: true });
+  window.addEventListener('resize', requestCarouselUpdate, { passive: true });
 
   // Mouse Drag & Momentum Controller
   let isDown = false;
@@ -1956,26 +1991,24 @@ function initEditorialStoryMotion() {
     '#solutions .solutions-header-box',
     '#proof .testimonial-header-col',
     '#case-studies .poster-intro-grid',
-    '#faq .text-h2'
+    '#faq .faq-modern-header'
   ].join(', '));
 
   storyIntros.forEach((intro) => {
     gsap.fromTo(intro,
       {
-        y: 34,
-        autoAlpha: 0,
-        clipPath: 'inset(0 0 18% 0)'
+        y: 24,
+        autoAlpha: 0
       },
       {
         y: 0,
         autoAlpha: 1,
-        clipPath: 'inset(0 0 0% 0)',
-        duration: 0.9,
+        duration: 0.8,
         ease: 'power3.out',
-        clearProps: 'transform,opacity,visibility,clipPath',
+        clearProps: 'all',
         scrollTrigger: {
           trigger: intro,
-          start: 'top 88%',
+          start: 'top 92%',
           once: true
         }
       }
@@ -2015,10 +2048,9 @@ function initEditorialStoryMotion() {
    -------------------------------------------------------------------------- */
 function initElectionFooterSystem() {
   const footer = document.getElementById('siteFooter');
-  const closingCta = footer?.querySelector('.footer-closing-cta');
-  const footerCore = footer?.querySelector('.footer-core');
-  const footerBase = footer?.querySelector('.footer-base');
-  const visualImage = footer?.querySelector('.footer-cta-visual img');
+  const closingCta = footer?.querySelector('.footer-cta-card-modern, .footer-closing-cta');
+  const footerCore = footer?.querySelector('.footer-white-core, .footer-core');
+  const footerBase = footer?.querySelector('.footer-white-base, .footer-base');
 
   if (!footer || !closingCta || typeof gsap === 'undefined') return;
 
@@ -2034,17 +2066,18 @@ function initElectionFooterSystem() {
     }
 
     gsap.fromTo(items,
-      { opacity: 0, y: options.distance || 26 },
+      { opacity: 0, y: options.distance || 20 },
       {
         opacity: 1,
         y: 0,
-        duration: options.duration || 0.8,
-        stagger: options.stagger || 0.08,
+        duration: options.duration || 0.7,
+        stagger: options.stagger || 0.06,
         ease: 'power3.out',
+        clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger,
-          start: options.start || 'top 78%',
-          toggleActions: 'play none none reverse'
+          start: options.start || 'top 90%',
+          once: true
         }
       }
     );
@@ -2053,14 +2086,14 @@ function initElectionFooterSystem() {
   revealGroup(
     Array.from(closingCta.querySelectorAll('[data-footer-reveal]')),
     closingCta,
-    { distance: 32, duration: 0.9, stagger: 0.12 }
+    { distance: 24, duration: 0.8, stagger: 0.1 }
   );
 
   if (footerCore) {
     revealGroup(
       Array.from(footerCore.querySelectorAll('[data-footer-reveal]')),
       footerCore,
-      { distance: 22, duration: 0.7, stagger: 0.08, start: 'top 84%' }
+      { distance: 20, duration: 0.7, stagger: 0.06, start: 'top 92%' }
     );
   }
 
@@ -2068,23 +2101,8 @@ function initElectionFooterSystem() {
     revealGroup([footerBase], footerBase, {
       distance: 14,
       duration: 0.6,
-      start: 'top 92%'
+      start: 'top 95%'
     });
   }
 
-  if (visualImage && !prefersReducedMotion && typeof ScrollTrigger !== 'undefined') {
-    gsap.fromTo(visualImage,
-      { yPercent: -3 },
-      {
-        yPercent: 3,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: closingCta,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true
-        }
-      }
-    );
-  }
 }
