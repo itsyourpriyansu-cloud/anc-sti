@@ -56,7 +56,6 @@
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -286,67 +285,116 @@
         </div>
       </div>
 
-      <!-- 03 & 04 — MAIN SERVICE SHOWCASE -->
-      <div class="service-showcase-panel" id="serviceShowcasePanel">
+      <!-- BENTO GRID SHOWCASE (REFINED DESIGN SYSTEM UI) -->
+      <div class="bento-service-grid" id="bentoServiceGrid">
 
-        <!-- LEFT COLLAPSED RAILS (4 Service vertical strips) -->
-        <div class="service-rails-sidebar" id="serviceRailsSidebar">
-          <div class="service-rail-strip active" data-category="0">
-            <span class="rail-index">01</span>
-            <span class="rail-title">BUSINESS</span>
+        <!-- CARD 01: BUSINESS SIGNS (Top Left - Soft Sky Navy Card) -->
+        <article class="bento-card bento-card-sky bento-span-2">
+          <div class="bento-card-content">
+            <h3 class="bento-card-title">Storefront & Business Signs</h3>
+            <p class="bento-card-text">
+              Boosts daily foot traffic by up to 38% with high-impact signage.
+            </p>
+            <div class="bento-results-row">
+              <span class="bento-result-chip">⚡ 24-48h Express</span>
+              <span class="bento-result-chip">99.4% On-Time</span>
+            </div>
           </div>
-          <div class="service-rail-strip" data-category="1">
-            <span class="rail-index">02</span>
-            <span class="rail-title">YARD</span>
-          </div>
-          <div class="service-rail-strip" data-category="2">
-            <span class="rail-index">03</span>
-            <span class="rail-title">STICKERS</span>
-          </div>
-          <div class="service-rail-strip" data-category="3">
-            <span class="rail-index">04</span>
-            <span class="rail-title">DISPLAYS</span>
-          </div>
-        </div>
-
-        <!-- ACTIVE SERVICE CONTENT AREA -->
-        <div class="service-active-content" id="serviceActiveContent">
-          <div class="service-tag-row">
-            <span class="service-tag" id="serviceActiveTag">01 / BUSINESS</span>
-          </div>
-
-          <h3 class="service-active-headline" id="serviceActiveHeadline">
-            Signs that put your business out front.
-          </h3>
-
-          <p class="service-active-desc" id="serviceActiveDesc">
-            Storefront, directional and promotional signage made for everyday visibility.
-          </p>
-
-          <div class="service-context-tag-row" id="serviceActiveContextTags">
-            <span class="context-tag">Storefront</span>
-            <span class="context-tag-dot">•</span>
-            <span class="context-tag">Directional</span>
-            <span class="context-tag-dot">•</span>
-            <span class="context-tag">Promotional</span>
-          </div>
-
-          <div class="service-cta-wrapper">
-            <a href="#product-universe" class="service-editorial-cta" id="serviceActiveCta">
-              <span class="cta-label">View Business Signs</span>
-              <svg class="cta-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 8h10M9 4l4 4-4 4"/>
+          <div class="bento-card-footer">
+            <a href="#product-universe" class="bento-card-link">
+              <span>View Business Signs</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
               </svg>
             </a>
           </div>
-        </div>
+        </article>
 
-        <!-- ACTIVE SERVICE IMAGE AREA -->
-        <div class="service-active-image-wrap" id="serviceActiveImageWrap">
-          <div class="service-image-container">
-            <img src="assets/images/storefront.png" alt="Business Signage" class="service-active-img" id="serviceActiveImg" loading="eager" decoding="async">
+        <!-- CARD 02: YARD SIGNS (Top Right - Soft Royal Indigo Card with Modern Product Preview) -->
+        <article class="bento-card bento-card-indigo bento-span-3">
+          <div class="bento-card-split">
+            <div class="bento-card-left">
+              <div class="bento-card-content">
+                <h3 class="bento-card-title">Yard & Coroplast Signs</h3>
+                <p class="bento-card-text">
+                  Generates 3x more local inquiries with weatherproof street visibility.
+                </p>
+                <div class="bento-results-row">
+                  <span class="bento-result-chip">🌧️ 100% Weatherproof</span>
+                  <span class="bento-result-chip">50k+ Printed</span>
+                </div>
+              </div>
+              <div class="bento-card-footer">
+                <a href="#product-universe" class="bento-card-link">
+                  <span>View Yard Signs</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div class="bento-card-right">
+              <div class="bento-product-frame frame-indigo">
+                <div class="bento-frame-badge">✓ Real Estate Grade</div>
+                <img src="assets/images/hero_lawn.png" alt="Yard & Lawn Signs" class="bento-product-img" loading="lazy" decoding="async">
+              </div>
+            </div>
           </div>
-        </div>
+        </article>
+
+        <!-- CARD 03: STICKERS (Bottom Left - Deep Oceanic Navy Card with High-Precision Preview) -->
+        <article class="bento-card bento-card-navy bento-span-3">
+          <div class="bento-card-split">
+            <div class="bento-card-left">
+              <div class="bento-card-content">
+                <h3 class="bento-card-title">Custom Vinyl Stickers</h3>
+                <p class="bento-card-text">
+                  Turns packaging and products into high-converting mobile brand ads.
+                </p>
+                <div class="bento-results-row">
+                  <span class="bento-result-chip bento-chip-dark">✨ 1440 DPI HD</span>
+                  <span class="bento-result-chip bento-chip-dark">100k+ Delivered</span>
+                </div>
+              </div>
+              <div class="bento-card-footer">
+                <a href="#product-universe" class="bento-card-link">
+                  <span>Shop Custom Stickers</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div class="bento-card-right">
+              <div class="bento-product-frame frame-navy">
+                <div class="bento-frame-badge">✓ Die-Cut Vinyl</div>
+                <img src="assets/images/hero_stickers.png" alt="Custom Stickers & Decals" class="bento-product-img" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 04: DISPLAYS (Bottom Right - Soft Coral Red Card) -->
+        <article class="bento-card bento-card-coral bento-span-2">
+          <div class="bento-card-content">
+            <h3 class="bento-card-title">Event & Trade Show Banners</h3>
+            <p class="bento-card-text">
+              Doubles booth engagement and captures crowd focus at live events.
+            </p>
+            <div class="bento-results-row">
+              <span class="bento-result-chip">🏆 5-Year Frame</span>
+              <span class="bento-result-chip">98.9% Rating</span>
+            </div>
+          </div>
+          <div class="bento-card-footer">
+            <a href="#product-universe" class="bento-card-link">
+              <span>Explore Displays</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </article>
 
       </div>
 
@@ -394,6 +442,7 @@
             <div class="poster-card-body">
               <div>
                 <h3 class="poster-title">Get noticed<span class="text-accent-red">.</span></h3>
+                <p class="poster-impact-text">Storefront signage engineered to boost daily foot traffic by up to 38%.</p>
               </div>
               <a href="#quoteModal" class="poster-cta btn-trigger-quote">
                 <span>View Business Signs</span>
@@ -412,6 +461,7 @@
             <div class="poster-card-body">
               <div>
                 <h3 class="poster-title">Own the street<span class="text-accent-red">.</span></h3>
+                <p class="poster-impact-text">Weatherproof lawn signs built to generate 3x more local inquiries.</p>
               </div>
               <a href="#quoteModal" class="poster-cta btn-trigger-quote">
                 <span>View Yard Signs</span>
@@ -430,6 +480,7 @@
             <div class="poster-card-body">
               <div>
                 <h3 class="poster-title">Stick with them<span class="text-accent-red">.</span></h3>
+                <p class="poster-impact-text">Die-cut stickers that turn every product into a mobile brand ad.</p>
               </div>
               <a href="#quoteModal" class="poster-cta btn-trigger-quote">
                 <span>Shop Stickers</span>
@@ -448,6 +499,7 @@
             <div class="poster-card-body">
               <div>
                 <h3 class="poster-title">Take the room<span class="text-accent-red">.</span></h3>
+                <p class="poster-impact-text">Portable roll-up banners that double booth engagement at events.</p>
               </div>
               <a href="#quoteModal" class="poster-cta btn-trigger-quote">
                 <span>View Displays</span>
@@ -466,6 +518,7 @@
             <div class="poster-card-body">
               <div>
                 <h3 class="poster-title">Leave something behind<span class="text-accent-red">.</span></h3>
+                <p class="poster-impact-text">Tactile marketing print that increases brand recall by 4x.</p>
               </div>
               <a href="#quoteModal" class="poster-cta btn-trigger-quote">
                 <span>Shop Print</span>
@@ -484,6 +537,7 @@
             <div class="poster-card-body">
               <div>
                 <h3 class="poster-title">Make your own<span class="text-accent-red">.</span></h3>
+                <p class="poster-impact-text">Bespoke print engineering tailored to your exact custom specs.</p>
               </div>
               <a href="#quoteModal" class="poster-cta btn-trigger-quote">
                 <span>Get a Custom Quote</span>
@@ -735,9 +789,18 @@
             </a>
           </div>
 
-          <!-- SIMPLE BOTTOM PROGRESS LINE -->
-          <div class="solutions-track-line">
-            <div class="solutions-track-fill" id="solutionsTrackFill"></div>
+          <!-- ARROW NAVIGATION CONTROLS (TESTIMONIAL STYLE BUTTONS) -->
+          <div class="testimonial-nav-controls solutions-nav-controls">
+            <button class="testimonial-nav-btn solutions-prev-btn" id="solutionsPrevBtn" aria-label="Previous Solution">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+              </svg>
+            </button>
+            <button class="testimonial-nav-btn solutions-next-btn" id="solutionsNextBtn" aria-label="Next Solution">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
           </div>
         </div>
 
@@ -938,6 +1001,7 @@
             <div class="poster-card-body">
               <div>
                 <h3 class="poster-title">Heritage Coffee Roasters<span class="text-accent-red">.</span></h3>
+                <p class="poster-impact-text">Illuminated signage for 185% walk-in growth.</p>
               </div>
               <a href="#quoteModal" class="poster-cta btn-trigger-quote">
                 <span>+185% Walk-in Traffic</span>
@@ -956,6 +1020,7 @@
             <div class="poster-card-body">
               <div>
                 <h3 class="poster-title">Apex Property Group<span class="text-accent-red">.</span></h3>
+                <p class="poster-impact-text">High-contrast lawn signs for 2.4x lead growth.</p>
               </div>
               <a href="#quoteModal" class="poster-cta btn-trigger-quote">
                 <span>2.4x Inquiries & Leads</span>
@@ -974,6 +1039,7 @@
             <div class="poster-card-body">
               <div>
                 <h3 class="poster-title">Ontario Municipal Run<span class="text-accent-red">.</span></h3>
+                <p class="poster-impact-text">5,000+ campaign signs delivered in 48 hours.</p>
               </div>
               <a href="#quoteModal" class="poster-cta btn-trigger-quote">
                 <span>5,000+ Signs Delivered</span>
@@ -992,6 +1058,7 @@
             <div class="poster-card-body">
               <div>
                 <h3 class="poster-title">Toronto Design Summit<span class="text-accent-red">.</span></h3>
+                <p class="poster-impact-text">Architectural displays for award-winning booth.</p>
               </div>
               <a href="#quoteModal" class="poster-cta btn-trigger-quote">
                 <span>Best Booth Design Award</span>
@@ -1010,6 +1077,7 @@
             <div class="poster-card-body">
               <div>
                 <h3 class="poster-title">Velox Craft Brewery<span class="text-accent-red">.</span></h3>
+                <p class="poster-impact-text">50,000+ vinyl decals for national distribution.</p>
               </div>
               <a href="#quoteModal" class="poster-cta btn-trigger-quote">
                 <span>50k+ Die-Cut Decals</span>
@@ -1028,9 +1096,10 @@
             <div class="poster-card-body">
               <div>
                 <h3 class="poster-title">Lumina Tech Summit<span class="text-accent-red">.</span></h3>
+                <p class="poster-impact-text">Complete conference print for 2,500 attendees.</p>
               </div>
               <a href="#quoteModal" class="poster-cta btn-trigger-quote">
-                <span>100% Color Precision</span>
+                <span>2,500+ Attendees Fitted</span>
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 12L12 4M12 4H5M12 4V11"/>
                 </svg>
@@ -1044,19 +1113,16 @@
     </div>
   </section>
 
-  <!-- SECTION 10 — FAQ (MODERN CLEAN LIGHT UI) -->
+  <!-- SECTION 10 — FAQ (PERFECTED COMPANY UI/UX) -->
   <section class="section faq-section-modern" id="faq">
     <div class="container">
       <div class="faq-modern-wrapper">
 
-        <!-- HEADER ROW WITH CENTERED TITLE AND SUBTITLE -->
+        <!-- HEADER ROW WITH DUAL COMBINATION HEADING (SUBTEXT REMOVED) -->
         <div class="faq-modern-header">
           <h2 class="faq-modern-headline">
-            We're here to answer all your questions.
+            We're here to answer <span class="text-accent-red">all your questions.</span>
           </h2>
-          <p class="faq-modern-subline">
-            If you're new to Genie or looking to supercharge your current stack, this section will help you learn more about the platform and its features.
-          </p>
         </div>
 
         <!-- MAIN ACCORDION GRID -->
@@ -1065,7 +1131,7 @@
           <!-- FAQ ITEM 1 -->
           <div class="faq-modern-item">
             <button class="faq-modern-trigger" aria-expanded="false">
-              <span class="faq-question-text">So, you're a startup?</span>
+              <span class="faq-question-text">Can you help with custom artwork design and formatting?</span>
               <span class="faq-modern-icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -1074,14 +1140,14 @@
               </span>
             </button>
             <div class="faq-modern-content">
-              <p>Yes! Whether you're an early-stage startup or an established business, our platform is built to scale with you. We offer flexible pricing, custom print packages, and dedicated account support tailored to growing teams.</p>
+              <p>Yes, absolutely! If you don't have production-ready vector artwork, our in-house graphic design team in Ontario will format, sharpen, or craft clean, high-impact vector artwork optimized specifically for your chosen material, dimensions, and print specs.</p>
             </div>
           </div>
 
           <!-- FAQ ITEM 2 -->
           <div class="faq-modern-item">
             <button class="faq-modern-trigger" aria-expanded="false">
-              <span class="faq-question-text">Is Genie right for me?</span>
+              <span class="faq-question-text">What materials do you print on for outdoor & commercial signs?</span>
               <span class="faq-modern-icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -1090,14 +1156,14 @@
               </span>
             </button>
             <div class="faq-modern-content">
-              <p>Genie is designed for businesses of all sizes looking for high-impact custom signs, lawn signs, commercial print, decals, and promotional displays. If you demand fast turnaround, razor-sharp color precision, and nationwide delivery, Genie is the right choice.</p>
+              <p>We print on industrial-grade, weather-resistant materials including 4mm & 10mm Coroplast, heavy-duty outdoor vinyl, aluminum composite (ACM), acrylic, and premium vinyl stickers built to withstand harsh Canadian seasons.</p>
             </div>
           </div>
 
           <!-- FAQ ITEM 3 -->
           <div class="faq-modern-item">
             <button class="faq-modern-trigger" aria-expanded="false">
-              <span class="faq-question-text">How do I sign up?</span>
+              <span class="faq-question-text">How do I upload custom files & request an instant quote?</span>
               <span class="faq-modern-icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -1106,14 +1172,14 @@
               </span>
             </button>
             <div class="faq-modern-content">
-              <p>Signing up is instant and simple. You can create an account or request a custom quote online, select your exact dimensions and specifications, upload your artwork files, and check out in seconds.</p>
+              <p>You can upload your artwork files (PDF, AI, EPS, SVG, or 300 DPI PNG/JPG) directly during your quote request or checkout. Our pre-press team inspects every single file for resolution, CMYK color profiles, and print bleeds before launching production.</p>
             </div>
           </div>
 
           <!-- FAQ ITEM 4 -->
           <div class="faq-modern-item">
             <button class="faq-modern-trigger" aria-expanded="false">
-              <span class="faq-question-text">What's the onboarding like? Do you charge for implementation?</span>
+              <span class="faq-question-text">What is your production turnaround time, and are rush options available?</span>
               <span class="faq-modern-icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -1122,14 +1188,14 @@
               </span>
             </button>
             <div class="faq-modern-content">
-              <p>Onboarding is completely seamless and 100% free of charge. Our pre-press specialists inspect your artwork for resolution, bleed, and color profiles, providing instant digital proofs before production begins—with zero hidden setup fees.</p>
+              <p>Standard production is <strong>2–4 business days</strong> once artwork is approved. Need it faster? Express 24-hour rush turnaround is available upon request for most signs, stickers, coroplast, and promotional banners.</p>
             </div>
           </div>
 
           <!-- FAQ ITEM 5 -->
           <div class="faq-modern-item">
             <button class="faq-modern-trigger" aria-expanded="false">
-              <span class="faq-question-text">Can you help with artwork design and formatting?</span>
+              <span class="faq-question-text">Do you ship across Canada or offer local studio pickup?</span>
               <span class="faq-modern-icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -1138,14 +1204,14 @@
               </span>
             </button>
             <div class="faq-modern-content">
-              <p>Yes, absolutely. If you don't have production-ready print artwork, our in-house graphic design team in Ontario will create clean, high-impact vector artwork optimized specifically for your chosen material, dimensions, and finishing specs.</p>
+              <p>We offer fast tracked courier shipping across all Canadian provinces and territories. Local studio pickup is also available at our Ontario production center with same-day completion notifications.</p>
             </div>
           </div>
 
           <!-- FAQ ITEM 6 -->
           <div class="faq-modern-item">
             <button class="faq-modern-trigger" aria-expanded="false">
-              <span class="faq-question-text">How long does production take, and what file formats do you accept?</span>
+              <span class="faq-question-text">Do you offer volume discounts for bulk sign or sticker orders?</span>
               <span class="faq-modern-icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -1154,7 +1220,7 @@
               </span>
             </button>
             <div class="faq-modern-content">
-              <p>Standard production is <strong>2–4 business days</strong> once artwork is approved. Need it faster? Express 24-hour rush turnaround is available. We accept vector formats (PDF, EPS, AI, SVG) and high-resolution raster images (PNG, JPG, TIFF at 300 DPI).</p>
+              <p>Yes! We provide tiered bulk pricing for election lawn signs, commercial sticker runs, contractor job site signs, and corporate marketing packages. The larger your order quantity, the lower your per-unit cost.</p>
             </div>
           </div>
 
@@ -1439,9 +1505,6 @@
   </div>
 
   <!-- JavaScript -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script type="module" src="/script.js"></script>
 </body>
 </html>

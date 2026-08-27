@@ -3,121 +3,46 @@
  * Vanilla ES6 JavaScript
  */
 
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
+
 document.addEventListener('DOMContentLoaded', () => {
-  initLenisScroll();
-  initHeroSlider();
-  initHeroParallax();
-  initHeroProofCounter();
-  initModalsAndDrawers();
-  initFaqAccordion();
-  initProcessStepper();
-  initStatsCounter();
-  initHeaderScrollState();
-  initMobileNavigation();
-  initMegaMenu();
-  initServiceExplorer();
-  initCampaignPosterGallery();
-  initTestimonialSlider();
-  initCaseStudiesGallery();
-  initSolutionsTrack();
-  initBgParallax();
-  initEditorialStoryMotion();
-  initElectionFooterSystem();
-});
+  const initializers = [
+    ['smooth scroll', initLenisScroll],
+    ['hero slider', initHeroSlider],
+    ['hero parallax', initHeroParallax],
+    ['hero proof counter', initHeroProofCounter],
+    ['dialogs and drawers', initModalsAndDrawers],
+    ['FAQ accordion', initFaqAccordion],
+    ['process stepper', initProcessStepper],
+    ['statistics counters', initStatsCounter],
+    ['header scroll state', initHeaderScrollState],
+    ['mobile navigation', initMobileNavigation],
+    ['mega menu', initMegaMenu],
+    ['service explorer', initServiceExplorer],
+    ['product gallery', initCampaignPosterGallery],
+    ['testimonial slider', initTestimonialSlider],
+    ['case studies gallery', initCaseStudiesGallery],
+    ['solutions track', initSolutionsTrack],
+    ['background parallax', initBgParallax],
+    ['editorial motion', initEditorialStoryMotion],
+    ['footer motion', initElectionFooterSystem]
+  ];
 
-/* --------------------------------------------------------------------------
-   00. GSAP WORD SWAP ANIMATION ("Noticed" -> "Seen" -> "Remembered")
-   -------------------------------------------------------------------------- */
-function initWordSwapAnimation() {
-  const container = document.getElementById('wordSwapContainer');
-  if (!container) return;
-
-  const words = container.querySelectorAll('.word-swap-item');
-  if (words.length < 2) return;
-
-  let currentIndex = 0;
-
-  function updateWidth(index, animate = true) {
-    const targetWord = words[index];
-    if (!targetWord) return;
-    const w = targetWord.getBoundingClientRect().width;
-    if (w > 0) {
-      if (animate && typeof gsap !== 'undefined') {
-        gsap.to(container, { width: w, duration: 0.35, ease: 'power2.out' });
-      } else {
-        container.style.width = `${w}px`;
-      }
-    }
-  }
-
-  // Set initial position states & set width immediately
-  words.forEach((w, idx) => {
-    if (idx === 0) {
-      w.classList.add('active');
-      if (typeof gsap !== 'undefined') gsap.set(w, { yPercent: 0, opacity: 1 });
-    } else {
-      w.classList.remove('active');
-      if (typeof gsap !== 'undefined') gsap.set(w, { yPercent: 100, opacity: 0 });
+  initializers.forEach(([name, initialize]) => {
+    try {
+      initialize();
+    } catch (error) {
+      console.error(`[AnySigns] Failed to initialize ${name}.`, error);
     }
   });
 
-  updateWidth(0, false);
-
-  // Recalculate width once custom web fonts finish loading
-  if ('fonts' in document) {
-    document.fonts.ready.then(() => {
-      updateWidth(currentIndex, false);
-    });
-  }
-
-  if (typeof gsap === 'undefined') return;
-
-  setInterval(() => {
-    const currentWord = words[currentIndex];
-    const nextIndex = (currentIndex + 1) % words.length;
-    const nextWord = words[nextIndex];
-
-    // Measure natural width of next word
-    const targetWidth = nextWord.getBoundingClientRect().width;
-
-    // Switch active class so nextWord takes over relative flow cleanly
-    currentWord.classList.remove('active');
-    nextWord.classList.add('active');
-
-    // Reset GSAP transforms for animation frame
-    gsap.set(currentWord, { yPercent: 0, opacity: 1 });
-    gsap.set(nextWord, { yPercent: 100, opacity: 0 });
-
-    const tl = gsap.timeline({
-      onComplete: () => {
-        currentIndex = nextIndex;
-      }
-    });
-
-    // Animate current word sliding up out
-    tl.to(currentWord, {
-      yPercent: -100,
-      opacity: 0,
-      duration: 0.45,
-      ease: 'power2.in'
-    }, 0);
-
-    // Smoothly adapt container width for next word
-    tl.to(container, {
-      width: targetWidth,
-      duration: 0.4,
-      ease: 'power2.inOut'
-    }, 0.1);
-
-    // Animate next word sliding up into view
-    tl.to(nextWord, {
-      yPercent: 0,
-      opacity: 1,
-      duration: 0.5,
-      ease: 'back.out(1.2)'
-    }, 0.15);
-  }, 2800);
-}
+  const refreshScrollEffects = () => ScrollTrigger.refresh();
+  window.addEventListener('load', refreshScrollEffects, { once: true });
+  if ('fonts' in document) document.fonts.ready.then(refreshScrollEffects);
+});
 
 /* --------------------------------------------------------------------------
    00B. LENIS SMOOTH MOMENTUM SCROLL & GSAP SCROLLTRIGGER SYNC
@@ -185,9 +110,9 @@ function initHeroSlider() {
 
   let currentSlide = 0;
   const slideDuration = 5500; // 5.5s slide transition duration
-  let slideTimer = null;
   let progressInterval = null;
   let progressStartTime = null;
+  let pauseStartedAt = null;
   let isPaused = false;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -263,11 +188,18 @@ function initHeroSlider() {
 
   // Hover Pause Behavior
   visualFrame.addEventListener('mouseenter', () => {
+    if (isPaused) return;
     isPaused = true;
+    pauseStartedAt = Date.now();
   });
 
   visualFrame.addEventListener('mouseleave', () => {
+    if (!isPaused) return;
+    if (progressStartTime && pauseStartedAt) {
+      progressStartTime += Date.now() - pauseStartedAt;
+    }
     isPaused = false;
+    pauseStartedAt = null;
   });
 
   // Manual Indicator Step Click
@@ -627,36 +559,6 @@ function initFaqAccordion() {
 }
 
 /* --------------------------------------------------------------------------
-   04. PROCESS PROGRESS LINE ON SCROLL
-   -------------------------------------------------------------------------- */
-function initProcessScrollLine() {
-  const processSection = document.getElementById('process');
-  const progressFill = document.getElementById('processProgressFill');
-  const processSteps = document.querySelectorAll('.process-step');
-
-  if (!processSection || !progressFill) return;
-
-  window.addEventListener('scroll', () => {
-    const rect = processSection.getBoundingClientRect();
-    const windowHeight = window.innerHeight;
-
-    if (rect.top <= windowHeight && rect.bottom >= 0) {
-      const totalHeight = rect.height;
-      const progress = Math.min(Math.max((windowHeight - rect.top) / totalHeight, 0), 1);
-      const fillPercentage = progress * 100;
-      progressFill.style.width = `${fillPercentage}%`;
-
-      // Activate steps sequentially
-      processSteps.forEach((step, idx) => {
-        if (progress > (idx * 0.25)) {
-          step.classList.add('is-active');
-        }
-      });
-    }
-  });
-}
-
-/* --------------------------------------------------------------------------
    05. WORK SHOWCASE SECTION
    -------------------------------------------------------------------------- */
 
@@ -827,247 +729,13 @@ function initServiceExplorer() {
   const section = document.getElementById('service-finder');
   if (!section) return;
 
-  const switcherBtns = document.querySelectorAll('.service-switcher-btn');
-  const railStrips = document.querySelectorAll('.service-rail-strip');
-
-  const tagEl = document.getElementById('serviceActiveTag');
-  const headlineEl = document.getElementById('serviceActiveHeadline');
-  const descEl = document.getElementById('serviceActiveDesc');
-  const contextTagsEl = document.getElementById('serviceActiveContextTags');
-  const ctaEl = document.getElementById('serviceActiveCta');
-  const imgEl = document.getElementById('serviceActiveImg');
-  const imgContainer = document.querySelector('.service-image-container');
-
-  // Service Data Registry (4 Core Categories)
-  const services = [
-    {
-      index: "01",
-      tag: "01 / BUSINESS",
-      title: "BUSINESS SIGNS",
-      railLabel: "BUSINESS",
-      headline: "Signs that put your business out front.",
-      description: "Storefront, directional and promotional signage made for everyday visibility.",
-      contextTags: ["Storefront", "Directional", "Promotional"],
-      ctaLabelOnly: "View Business Signs",
-      href: "#product-universe",
-      isModal: false,
-      image: "assets/images/storefront.png",
-      alt: "Business Signage Storefront"
-    },
-    {
-      index: "02",
-      tag: "02 / YARD",
-      title: "YARD SIGNS",
-      railLabel: "YARD",
-      headline: "Get the message onto the street.",
-      description: "Lawn and Coroplast signs for real estate, contractors, campaigns and local events.",
-      contextTags: ["Real Estate", "Campaigns", "Events"],
-      ctaLabelOnly: "View Yard Signs",
-      href: "#product-universe",
-      isModal: false,
-      image: "assets/images/hero_lawn.png",
-      alt: "Yard & Lawn Signs"
-    },
-    {
-      index: "03",
-      tag: "03 / STICKERS",
-      title: "STICKERS",
-      railLabel: "STICKERS",
-      headline: "Your brand, wherever it sticks.",
-      description: "Custom vinyl stickers, decals and labels cut and printed around your artwork.",
-      contextTags: ["Vinyl Decals", "Die-Cut", "Labels"],
-      ctaLabelOnly: "Shop Stickers",
-      href: "#product-universe",
-      isModal: false,
-      image: "assets/images/hero_stickers.png",
-      alt: "Stickers and Decals"
-    },
-    {
-      index: "04",
-      tag: "04 / DISPLAYS",
-      title: "DISPLAYS",
-      railLabel: "DISPLAYS",
-      headline: "Make the room notice you.",
-      description: "Banners and portable displays made for events, retail spaces and promotions.",
-      contextTags: ["Roll-Up Banners", "Trade Show", "Retail"],
-      ctaLabelOnly: "View Displays",
-      href: "#product-universe",
-      isModal: false,
-      image: "assets/images/hero_banner.png",
-      alt: "Banners and Displays"
-    }
-  ];
-
-  let activeIndex = 0;
-  let isAnimating = false;
-
-  function updateControlsUI(index) {
-    switcherBtns.forEach((btn, idx) => {
-      btn.classList.toggle('active', idx === index);
-    });
-
-    railStrips.forEach((strip, idx) => {
-      strip.classList.toggle('active', idx === index);
-    });
-  }
-
-  function setActiveCategory(targetIndex, force = false) {
-    if ((targetIndex === activeIndex && !force) || isAnimating) return;
-    isAnimating = true;
-
-    const data = services[targetIndex];
-    activeIndex = targetIndex;
-
-    updateControlsUI(targetIndex);
-
-    if (typeof gsap === 'undefined') {
-      if (tagEl) tagEl.textContent = data.tag;
-      if (headlineEl) headlineEl.textContent = data.headline;
-      if (descEl) descEl.textContent = data.description;
-      if (contextTagsEl) {
-        contextTagsEl.innerHTML = data.contextTags.map((t, i) =>
-          `<span class="context-tag">${t}</span>${i < data.contextTags.length - 1 ? '<span class="context-tag-dot">•</span>' : ''}`
-        ).join('');
-      }
-      if (ctaEl) {
-        const label = ctaEl.querySelector('.cta-label');
-        if (label) label.textContent = data.ctaLabelOnly;
-        ctaEl.setAttribute('href', data.href);
-        if (data.isModal) {
-          ctaEl.classList.add('btn-trigger-quote');
-        } else {
-          ctaEl.classList.remove('btn-trigger-quote');
-        }
-      }
-      if (imgEl) {
-        imgEl.src = data.image;
-        imgEl.alt = data.alt;
-      }
-      isAnimating = false;
-      return;
-    }
-
-    const tl = gsap.timeline({
-      onComplete: () => {
-        isAnimating = false;
-      }
-    });
-
-    const currentCopyElements = [tagEl, headlineEl, descEl, contextTagsEl, ctaEl].filter(Boolean);
-
-    // 1. Fade out copy
-    tl.to(currentCopyElements, {
-      y: -18,
-      opacity: 0,
-      duration: 0.25,
-      ease: 'power2.in',
-      stagger: 0.02
-    }, 0);
-
-    // 2. Smooth Image Crossfade Update
-    if (imgEl) {
-      gsap.to(imgEl, {
-        opacity: 0.2,
-        scale: 0.98,
-        duration: 0.22,
-        ease: 'power2.in',
-        onComplete: () => {
-          imgEl.src = data.image;
-          imgEl.alt = data.alt;
-          gsap.to(imgEl, {
-            opacity: 1,
-            scale: 1,
-            duration: 0.38,
-            ease: 'power2.out'
-          });
-        }
-      });
-    }
-
-    // 3. Update copy text values mid-timeline
-    tl.add(() => {
-      if (tagEl) tagEl.textContent = data.tag;
-      if (headlineEl) headlineEl.textContent = data.headline;
-      if (descEl) descEl.textContent = data.description;
-      if (contextTagsEl) {
-        contextTagsEl.innerHTML = data.contextTags.map((t, i) =>
-          `<span class="context-tag">${t}</span>${i < data.contextTags.length - 1 ? '<span class="context-tag-dot">•</span>' : ''}`
-        ).join('');
-      }
-      if (ctaEl) {
-        const label = ctaEl.querySelector('.cta-label');
-        if (label) label.textContent = data.ctaLabelOnly;
-        ctaEl.setAttribute('href', data.href);
-        if (data.isModal) {
-          ctaEl.classList.add('btn-trigger-quote');
-          ctaEl.onclick = null;
-        } else {
-          ctaEl.classList.remove('btn-trigger-quote');
-          ctaEl.onclick = null;
-        }
-      }
-      gsap.set(currentCopyElements, { y: 24, opacity: 0 });
-    }, 0.28);
-
-    // 4. Reveal Copy with stagger
-    tl.to(currentCopyElements, {
-      y: 0,
-      opacity: 1,
-      duration: 0.45,
-      ease: 'power3.out',
-      stagger: 0.05
-    }, 0.32);
-  }
-
-  // Auto-advance Timer Setup (every 4.5 seconds)
-  let autoTimer = null;
-  const autoInterval = 4500;
-
-  function startAutoTimer() {
-    stopAutoTimer();
-    autoTimer = setInterval(() => {
-      const nextIndex = (activeIndex + 1) % services.length;
-      setActiveCategory(nextIndex);
-    }, autoInterval);
-  }
-
-  function stopAutoTimer() {
-    if (autoTimer) {
-      clearInterval(autoTimer);
-      autoTimer = null;
-    }
-  }
-
-  // Pause timer when mouse hovers over showcase panel
-  const showcasePanelEl = document.getElementById('serviceShowcasePanel');
-  if (showcasePanelEl) {
-    showcasePanelEl.addEventListener('mouseenter', stopAutoTimer);
-    showcasePanelEl.addEventListener('mouseleave', startAutoTimer);
-  }
-
-  switcherBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const catIndex = parseInt(btn.getAttribute('data-category'), 10);
-      setActiveCategory(catIndex);
-      startAutoTimer();
-    });
-  });
-
-  railStrips.forEach((strip) => {
-    strip.addEventListener('click', () => {
-      const catIndex = parseInt(strip.getAttribute('data-category'), 10);
-      setActiveCategory(catIndex);
-      startAutoTimer();
-    });
-  });
+  const cards = section.querySelectorAll('.bento-card');
 
   if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
 
-    const eyebrow = section.querySelector('.service-eyebrow');
     const headingLines = section.querySelectorAll('.heading-line');
     const rightCopy = section.querySelector('.service-intro-right');
-    const showcasePanel = section.querySelector('.service-showcase-panel');
 
     const entranceTl = gsap.timeline({
       scrollTrigger: {
@@ -1076,13 +744,6 @@ function initServiceExplorer() {
         toggleActions: 'play none none none'
       }
     });
-
-    if (eyebrow) {
-      entranceTl.fromTo(eyebrow,
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0
-      );
-    }
 
     if (headingLines.length > 0) {
       entranceTl.fromTo(headingLines,
@@ -1100,25 +761,14 @@ function initServiceExplorer() {
       );
     }
 
-    if (switcherBtns.length > 0) {
-      entranceTl.fromTo(switcherBtns,
-        { opacity: 0, y: 14 },
-        { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.04 },
-        0.35
-      );
-    }
-
-    if (showcasePanel) {
-      entranceTl.fromTo(showcasePanel,
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity,clipPath' },
+    if (cards.length > 0) {
+      entranceTl.fromTo(cards,
+        { y: 40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.12 },
         0.3
       );
     }
   }
-
-  updateControlsUI(0);
-  startAutoTimer();
 }
 
 /* --------------------------------------------------------------------------
@@ -1128,7 +778,7 @@ function initCampaignPosterGallery() {
   const section = document.querySelector('.poster-gallery-section');
   const viewport = document.getElementById('posterCarouselViewport');
   const track = document.getElementById('posterCarouselTrack');
-  const cards = document.querySelectorAll('.poster-card');
+  const cards = section ? section.querySelectorAll('.poster-card') : [];
   const digitWheel = document.getElementById('posterCurrentIndex');
   const prevBtn = document.getElementById('posterPrevBtn');
   const nextBtn = document.getElementById('posterNextBtn');
@@ -1145,10 +795,12 @@ function initCampaignPosterGallery() {
         duration: 0.8,
         stagger: 0.08,
         ease: 'power3.out',
+        clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: section,
           start: 'top 80%',
-          toggleActions: 'play none none reverse'
+          once: true,
+          invalidateOnRefresh: true
         }
       }
     );
@@ -1299,176 +951,6 @@ function initCampaignPosterGallery() {
 
   // Initial State Setup
   updateCarouselState();
-}
-
-/* --------------------------------------------------------------------------
-   SECTION 05 — GSAP HORIZONTAL CARD STACKING SHOWCASE CONTROLLER
-   -------------------------------------------------------------------------- */
-function initShowcaseScroll() {
-  const section = document.getElementById('our-work');
-  const viewport = document.getElementById('stackStageViewport');
-  const container = document.getElementById('stackStageContainer');
-  const cards = document.querySelectorAll('.stack-card');
-  const counterActive = document.getElementById('stackCurrentNum');
-  const dots = document.querySelectorAll('.stack-dot');
-  const prevBtn = document.getElementById('stackPrevBtn');
-  const nextBtn = document.getElementById('stackNextBtn');
-
-  if (!section || !viewport || !container || cards.length === 0) return;
-
-  const totalCards = cards.length;
-  let currentIndex = 0;
-  let scrollTimeline = null;
-
-  // 1. BEFORE / AFTER Interactive Image Toggle Handlers
-  cards.forEach((card) => {
-    const toggleBtns = card.querySelectorAll('.stack-view-toggle-btn');
-    const imgBefore = card.querySelector('.stack-img-before');
-    const imgAfter = card.querySelector('.stack-img-after');
-
-    toggleBtns.forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const view = btn.getAttribute('data-view');
-
-        toggleBtns.forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-
-        if (view === 'before') {
-          if (imgAfter) imgAfter.classList.remove('is-active');
-          if (imgBefore) imgBefore.classList.add('is-active');
-        } else {
-          if (imgBefore) imgBefore.classList.remove('is-active');
-          if (imgAfter) imgAfter.classList.add('is-active');
-        }
-      });
-    });
-  });
-
-  // UI state update (counter numbers + dot indicators)
-  function updateActiveUI(idx) {
-    currentIndex = Math.min(Math.max(idx, 0), totalCards - 1);
-
-    if (counterActive) {
-      counterActive.textContent = `0${currentIndex + 1}`;
-    }
-
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('is-active', i === currentIndex);
-    });
-  }
-
-  // 2. GSAP ScrollTrigger Vertical Stacking Animation (Desktop >= 992px)
-  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const mm = gsap.matchMedia();
-
-    mm.add('(min-width: 992px)', () => {
-      // Set initial positions of cards vertically from bottom to top
-      cards.forEach((card, index) => {
-        if (index === 0) {
-          gsap.set(card, { yPercent: 0, scale: 1, opacity: 1, filter: 'brightness(1)' });
-        } else {
-          gsap.set(card, { yPercent: 105, scale: 1, opacity: 1, filter: 'brightness(1)' });
-        }
-      });
-
-      // Create Pinned Vertical Stacking Timeline
-      scrollTimeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top+=82',
-          end: `+=${totalCards * 850}`,
-          pin: true,
-          scrub: 0.6,
-          anticipatePin: 1,
-          fastScrollEnd: true,
-          preventOverlaps: true,
-          onUpdate: (self) => {
-            const progress = self.progress;
-            const activeIndex = Math.min(
-              Math.floor(progress * totalCards),
-              totalCards - 1
-            );
-            updateActiveUI(activeIndex);
-          }
-        }
-      });
-
-      // Animate cards stacking vertically from bottom to up over previous cards
-      cards.forEach((card, index) => {
-        if (index === 0) return;
-
-        const prevCards = Array.from(cards).slice(0, index);
-
-        // Current card slides up from bottom (yPercent: 105 -> 0)
-        scrollTimeline.to(card, {
-          yPercent: 0,
-          duration: 1,
-          ease: 'power2.inOut'
-        });
-
-        // Previous cards scale down slightly and dim for 3D depth effect
-        prevCards.forEach((pCard, pIndex) => {
-          const depth = index - pIndex;
-          scrollTimeline.to(pCard, {
-            scale: 1 - depth * 0.035,
-            filter: `brightness(${Math.max(0.72, 1 - depth * 0.08)})`,
-            duration: 1,
-            ease: 'power2.inOut'
-          }, '<');
-        });
-      });
-
-      return () => {
-        if (scrollTimeline) scrollTimeline.kill();
-        gsap.set(cards, { clearProps: 'all' });
-      };
-    });
-
-    // Refresh ScrollTrigger when images load to ensure precise height calculation
-    window.addEventListener('load', () => ScrollTrigger.refresh());
-    window.addEventListener('resize', () => ScrollTrigger.refresh());
-  }
-
-  // 3. Navigation Controls Handlers
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      const targetIndex = Math.max(0, currentIndex - 1);
-      jumpToCard(targetIndex);
-    });
-  }
-
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      const targetIndex = Math.min(totalCards - 1, currentIndex + 1);
-      jumpToCard(targetIndex);
-    });
-  }
-
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      const idx = parseInt(dot.getAttribute('data-index'), 10);
-      jumpToCard(idx);
-    });
-  });
-
-  function jumpToCard(index) {
-    updateActiveUI(index);
-
-    if (scrollTimeline && scrollTimeline.scrollTrigger) {
-      const st = scrollTimeline.scrollTrigger;
-      const stepProgress = index / (totalCards - 1);
-      const targetScroll = st.start + (st.end - st.start) * stepProgress;
-
-      if (window.lenis) {
-        window.lenis.scrollTo(targetScroll, { duration: 0.8 });
-      } else {
-        window.scrollTo({ top: targetScroll, behavior: 'smooth' });
-      }
-    }
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1642,13 +1124,16 @@ function initTestimonialSlider() {
   let currentIdx = 0;
   let autoTimer = null;
   const slideDuration = 6000;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function showSlide(idx) {
     const targetIdx = (idx + slides.length) % slides.length;
     currentIdx = targetIdx;
 
     slides.forEach((slide, i) => {
-      if (i === targetIdx) {
+      const isActive = i === targetIdx;
+      slide.setAttribute('aria-hidden', String(!isActive));
+      if (isActive) {
         slide.classList.add('is-active');
       } else {
         slide.classList.remove('is-active');
@@ -1658,6 +1143,7 @@ function initTestimonialSlider() {
 
   function startAutoCycle() {
     stopAutoCycle();
+    if (prefersReducedMotion || document.hidden) return;
     autoTimer = setInterval(() => {
       showSlide(currentIdx + 1);
     }, slideDuration);
@@ -1688,6 +1174,12 @@ function initTestimonialSlider() {
 
   stage.addEventListener('mouseenter', stopAutoCycle);
   stage.addEventListener('mouseleave', startAutoCycle);
+  stage.addEventListener('focusin', stopAutoCycle);
+  stage.addEventListener('focusout', startAutoCycle);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAutoCycle();
+    else startAutoCycle();
+  });
 
   // Initial state
   showSlide(0);
@@ -1882,23 +1374,49 @@ function initCaseStudiesGallery() {
    -------------------------------------------------------------------------- */
 function initSolutionsTrack() {
   const track = document.getElementById('solutionsCardsTrack');
-  const fill = document.getElementById('solutionsTrackFill');
+  const prevBtn = document.getElementById('solutionsPrevBtn');
+  const nextBtn = document.getElementById('solutionsNextBtn');
   if (!track) return;
 
-  function updateFill() {
-    if (!fill) return;
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    if (maxScroll <= 0) {
-      fill.style.width = '100%';
-      return;
-    }
-    const ratio = Math.min(Math.max(track.scrollLeft / maxScroll, 0), 1);
-    const pct = 30 + ratio * 70; // 30% to 100%
-    fill.style.width = `${pct}%`;
+  const cards = track.querySelectorAll('.solution-minimal-card');
+
+  const getScrollStep = () => {
+    const card = track.querySelector('.solution-minimal-card');
+    if (!card) return 360;
+    const style = window.getComputedStyle(track);
+    const gap = parseFloat(style.columnGap || style.gap) || 20;
+    return card.offsetWidth + gap;
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      track.scrollBy({ left: -getScrollStep(), behavior: 'smooth' });
+    });
   }
 
-  track.addEventListener('scroll', updateFill, { passive: true });
-  updateFill();
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      track.scrollBy({ left: getScrollStep(), behavior: 'smooth' });
+    });
+  }
+
+  function updateControlState() {
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    if (prevBtn) prevBtn.disabled = track.scrollLeft <= 5;
+    if (nextBtn) nextBtn.disabled = track.scrollLeft >= maxScroll - 5;
+  }
+
+  let stateFrame = null;
+  const requestControlUpdate = () => {
+    if (stateFrame) return;
+    stateFrame = requestAnimationFrame(() => {
+      stateFrame = null;
+      updateControlState();
+    });
+  };
+
+  track.addEventListener('scroll', requestControlUpdate, { passive: true });
+  window.addEventListener('resize', requestControlUpdate, { passive: true });
 
   // Mouse Drag Controller
   let isDown = false;
@@ -1924,6 +1442,17 @@ function initSolutionsTrack() {
     if (Math.abs(walk) > 4) hasDragged = true;
     track.scrollLeft = scrollLeftStart - walk;
   });
+
+  cards.forEach((card) => {
+    card.addEventListener('click', (event) => {
+      if (!hasDragged) return;
+      event.preventDefault();
+      event.stopPropagation();
+      hasDragged = false;
+    }, true);
+  });
+
+  updateControlState();
 }
 
 /* --------------------------------------------------------------------------
@@ -1979,8 +1508,17 @@ function initBgParallax() {
     }
   }
 
-  window.addEventListener('scroll', updateParallax, { passive: true });
-  window.addEventListener('resize', updateParallax, { passive: true });
+  let parallaxFrame = null;
+  const requestParallaxUpdate = () => {
+    if (parallaxFrame) return;
+    parallaxFrame = requestAnimationFrame(() => {
+      parallaxFrame = null;
+      updateParallax();
+    });
+  };
+
+  window.addEventListener('scroll', requestParallaxUpdate, { passive: true });
+  window.addEventListener('resize', requestParallaxUpdate, { passive: true });
   updateParallax();
 }
 
@@ -1996,7 +1534,6 @@ function initEditorialStoryMotion() {
   gsap.registerPlugin(ScrollTrigger);
 
   const storyIntros = document.querySelectorAll([
-    '#service-finder .service-intro-grid',
     '#product-universe .poster-intro-grid',
     '#process .process-header',
     '#trust .trust-headline',
@@ -2029,7 +1566,6 @@ function initEditorialStoryMotion() {
   });
 
   const supportingCopy = document.querySelectorAll([
-    '#service-finder .service-intro-right',
     '#process .process-subline',
     '#trust .trust-copy',
     '#solutions .solutions-minimal-desc',
@@ -2061,15 +1597,35 @@ function initEditorialStoryMotion() {
    -------------------------------------------------------------------------- */
 function initElectionFooterSystem() {
   const footer = document.getElementById('siteFooter');
-  if (!footer || typeof gsap === 'undefined') return;
+  const closingContent = document.querySelector('#closing-cta .closing-cta-content');
+  if ((!footer && !closingContent) || typeof gsap === 'undefined') return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
 
-  const topGrid = footer.querySelector('.footer-fina-top-grid');
-  const bottomBar = footer.querySelector('.footer-fina-bottom-bar');
+  const topGrid = footer ? footer.querySelector('.footer-fina-top-grid') : null;
+  const bottomBar = footer ? footer.querySelector('.footer-fina-bottom-bar') : null;
 
   if (prefersReducedMotion || typeof ScrollTrigger === 'undefined') return;
+
+  if (closingContent) {
+    gsap.fromTo(closingContent,
+      { opacity: 0, y: 28 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: closingContent,
+          start: 'top 90%',
+          once: true,
+          invalidateOnRefresh: true
+        }
+      }
+    );
+  }
 
   if (topGrid) {
     gsap.fromTo(topGrid,
