@@ -5838,14 +5838,20 @@ html.lenis, html.lenis body {
   align-items: flex-start;
 }
 
-.footer-fina-headline {
+.footer-fina-brand-logo {
   font-family: var(--font-display, 'Red Hat Display', sans-serif);
-  font-size: clamp(30px, 3.4vw, 44px);
+  font-size: clamp(32px, 3.6vw, 44px);
   font-weight: 800;
-  line-height: 1.12;
   color: var(--navy-900, #0B2B38);
+  text-decoration: none;
   letter-spacing: -0.02em;
+  display: inline-block;
   margin-bottom: 16px;
+  transition: color 0.25s ease;
+}
+
+.footer-fina-brand-logo:hover {
+  color: var(--brand-red, #CF2027);
 }
 
 .footer-fina-subline {
