@@ -1936,12 +1936,16 @@ function initBgParallax() {
   const solutionsSection = document.getElementById('solutions');
   const solutionsBg = solutionsSection ? solutionsSection.querySelector('.solutions-bg-image') : null;
 
-  if (!trustBg && !solutionsBg) return;
+  const closingCtaSection = document.getElementById('closing-cta');
+  const closingCtaBg = closingCtaSection ? closingCtaSection.querySelector('.closing-cta-bg-image') : null;
+
+  if (!trustBg && !solutionsBg && !closingCtaBg) return;
 
   function updateParallax() {
     if (window.innerWidth <= 768) {
       if (trustBg) trustBg.style.transform = 'none';
       if (solutionsBg) solutionsBg.style.transform = 'none';
+      if (closingCtaBg) closingCtaBg.style.transform = 'none';
       return;
     }
 
@@ -1962,6 +1966,15 @@ function initBgParallax() {
         const offset = (rect.top + rect.height / 2) - (windowHeight / 2);
         const shiftY = offset * 0.12;
         solutionsBg.style.transform = `translate3d(0, ${shiftY}px, 0)`;
+      }
+    }
+
+    if (closingCtaSection && closingCtaBg) {
+      const rect = closingCtaSection.getBoundingClientRect();
+      if (rect.top < windowHeight && rect.bottom > 0) {
+        const offset = (rect.top + rect.height / 2) - (windowHeight / 2);
+        const shiftY = offset * 0.14;
+        closingCtaBg.style.transform = `translate3d(0, ${shiftY}px, 0)`;
       }
     }
   }

@@ -5628,18 +5628,21 @@ html.lenis, html.lenis body {
 }
 
 /* ==========================================================================
-   SECTION 10 — FAQ (ULTRA-MODERN WHITE BACKGROUND SYSTEM)
+   SECTION 10 — FAQ (MODERN CLEAN PILL UI — MATCHING SCREENSHOT)
    ========================================================================== */
 .faq-section-modern {
-  background-color: #FFFFFF;
-  padding: 100px 0 110px 0;
+  background-color: #FAFAFA;
+  padding: 110px 0 120px 0;
   position: relative;
   overflow: hidden;
-  border-top: 1px solid #E2E8F0;
+  border-top: 1px solid #E5E7EB;
+  border-bottom: 1px solid #E5E7EB;
+  z-index: 1;
+  clear: both;
 }
 
 .faq-modern-wrapper {
-  max-width: 1240px;
+  max-width: 760px;
   margin: 0 auto;
 }
 
@@ -5652,56 +5655,54 @@ html.lenis, html.lenis body {
 
 .faq-modern-headline {
   font-family: var(--font-display, 'Red Hat Display', sans-serif);
-  font-size: clamp(36px, 4vw, 52px);
+  font-size: clamp(32px, 4vw, 48px);
   font-weight: 800;
-  line-height: 1.1;
-  color: var(--navy-900, #0B2B38);
-  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: #111827;
+  letter-spacing: -0.025em;
   text-align: center;
+  margin-bottom: 16px;
 }
 
-.quick-help-info {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.quick-help-title {
-  font-family: var(--font-display, 'Red Hat Display', sans-serif);
-  font-size: 14.5px;
-  font-weight: 800;
+.faq-modern-subline {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: clamp(14.5px, 1.2vw, 16px);
+  font-weight: 400;
+  line-height: 1.55;
+  color: #6B7280;
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
 }
 
 /* ACCORDION GRID */
 .faq-accordion-grid {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .faq-modern-item {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 16px;
+  background: #F3F4F6;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  border-radius: 14px;
   overflow: hidden;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 14px rgba(6, 24, 32, 0.02);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .faq-modern-item:hover {
-  border-color: rgba(11, 43, 56, 0.2);
-  box-shadow: 0 8px 24px rgba(6, 24, 32, 0.05);
+  background: #ECEEEF;
+  border-color: rgba(0, 0, 0, 0.06);
 }
 
 .faq-modern-item.is-open {
-  background: #FFFFFF;
-  border-color: var(--brand-red, #CF2027);
-  box-shadow: 0 12px 32px rgba(207, 32, 39, 0.08);
+  background: #F3F4F6;
+  border-color: rgba(0, 0, 0, 0.06);
 }
 
 .faq-modern-trigger {
   width: 100%;
-  padding: 24px 28px;
+  padding: 22px 28px;
   background: transparent;
   border: none;
   display: flex;
@@ -5715,33 +5716,29 @@ html.lenis, html.lenis body {
 
 .faq-question-text {
   font-family: var(--font-display, 'Red Hat Display', sans-serif);
-  font-size: clamp(17px, 1.8vw, 20px);
+  font-size: clamp(16px, 1.6vw, 17.5px);
   font-weight: 700;
-  color: var(--navy-900, #0B2B38);
-  line-height: 1.3;
-  transition: color 0.25s ease;
+  color: #111827;
+  line-height: 1.35;
+  transition: color 0.2s ease;
 }
 
 .faq-modern-item:hover .faq-question-text {
-  color: var(--brand-red, #CF2027);
+  color: #000000;
 }
 
 .faq-modern-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #F1F5F9;
-  color: var(--navy-900, #0B2B38);
+  width: 24px;
+  height: 24px;
+  color: #111827;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .faq-modern-item.is-open .faq-modern-icon {
-  background: var(--brand-red, #CF2027);
-  color: #FFFFFF;
   transform: rotate(45deg);
 }
 
@@ -5750,9 +5747,9 @@ html.lenis, html.lenis body {
   overflow: hidden;
   opacity: 0;
   transition:
-    max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    padding 0.4s ease,
-    opacity 0.28s ease;
+    max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.3s ease,
+    opacity 0.25s ease;
   padding: 0 28px;
 }
 
@@ -5763,9 +5760,9 @@ html.lenis, html.lenis body {
 
 .faq-modern-content p {
   font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 15.5px;
-  line-height: 1.65;
-  color: var(--text-secondary, #5C6E78);
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4B5563;
 }
 
 /* RESPONSIVE FAQ */
@@ -5777,16 +5774,20 @@ html.lenis, html.lenis body {
 
 @media (max-width: 576px) {
   .faq-section-modern {
-    padding: 72px 0 78px;
+    padding: 70px 0 80px;
   }
 
   .faq-accordion-grid {
-    gap: 12px;
+    gap: 10px;
   }
 
   .faq-modern-trigger {
-    padding: 20px;
+    padding: 18px 20px;
     gap: 14px;
+  }
+
+  .faq-question-text {
+    font-size: 15.5px;
   }
 
   .faq-modern-content,
@@ -5802,19 +5803,150 @@ html.lenis, html.lenis body {
 
 
 /* ==========================================================================
-   SECTION 11 — SITE FOOTER (ULTRA-MODERN WHITE BACKGROUND FORMAT)
+   SECTION 10B — CLOSING PARALLAX CTA BANNER (AUAR STYLE)
    ========================================================================== */
+.closing-parallax-section {
+  position: relative;
+  background-color: var(--navy-950, #061820);
+  min-height: 480px;
+  padding: 120px 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+
+.closing-cta-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(6, 24, 32, 0.88) 0%, rgba(6, 24, 32, 0.72) 100%);
+  z-index: 2;
+}
+
+.closing-cta-bg-image {
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 100%;
+  height: 140%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+  will-change: transform;
+  filter: saturate(0.9) contrast(1.05);
+}
+
+.closing-cta-container {
+  position: relative;
+  z-index: 3;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.closing-cta-content {
+  max-width: 780px;
+}
+
+.closing-cta-title {
+  font-family: var(--font-display, 'Red Hat Display', sans-serif);
+  font-size: clamp(34px, 4.2vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+.closing-cta-desc {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 36px;
+  max-width: 620px;
+}
+
+.closing-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.closing-cta-btn {
+  padding: 16px 36px;
+  font-size: 16px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 8px 25px rgba(207, 32, 39, 0.35);
+  transition: all 0.3s ease;
+}
+
+.closing-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(207, 32, 39, 0.45);
+}
+
+.closing-cta-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.closing-cta-btn:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.closing-cta-phone-link {
+  font-family: var(--font-display, 'Red Hat Display', sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.25s ease;
+}
+
+.closing-cta-phone-link:hover {
+  color: var(--brand-red, #CF2027);
+}
+
+@media (max-width: 768px) {
+  .closing-parallax-section {
+    padding: 80px 0;
+    min-height: auto;
+  }
+  .closing-cta-container {
+    padding: 0 20px;
+  }
+  .closing-cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .closing-cta-btn {
+    justify-content: center;
+  }
+  .closing-cta-phone-link {
+    justify-content: center;
+  }
+}
+
 /* ==========================================================================
    SECTION 11 — SITE FOOTER (FINA-INSPIRED WHITE BACKGROUND FORMAT)
    ========================================================================== */
 .site-footer-fina {
   background-color: #FFFFFF;
   color: var(--navy-900, #0B2B38);
-  padding: 88px 0 40px 0;
+  padding: 88px 0 0 0;
   position: relative;
   overflow: hidden;
   border-top: 1px solid #E2E8F0;
   box-shadow: none !important;
+  margin: 0 !important;
 }
 
 .footer-fina-container {
@@ -5828,7 +5960,7 @@ html.lenis, html.lenis body {
   display: grid;
   grid-template-columns: 1.1fr 1.4fr;
   gap: 80px;
-  padding-bottom: 72px;
+  padding-bottom: 56px;
 }
 
 /* LEFT COLUMN: HEADLINE, SUBTEXT & SOCIAL ICONS */
@@ -5914,12 +6046,12 @@ html.lenis, html.lenis body {
 
 .footer-fina-col-title {
   font-family: var(--font-display, 'Red Hat Display', sans-serif);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--navy-900, #0B2B38);
-  margin-bottom: 20px;
+  color: #475569;
+  margin-bottom: 18px;
 }
 
 .footer-fina-list {
@@ -5928,21 +6060,21 @@ html.lenis, html.lenis body {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .footer-fina-list a {
   font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
-  color: var(--text-secondary, #5C6E78);
+  color: #64748B;
   text-decoration: none;
-  transition: color 0.25s ease, transform 0.25s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
   display: inline-block;
 }
 
 .footer-fina-list a:hover {
-  color: var(--brand-red, #CF2027);
+  color: var(--navy-900, #0B2B38);
   transform: translateX(3px);
 }
 
@@ -5951,7 +6083,8 @@ html.lenis, html.lenis body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 32px;
+  padding-top: 24px;
+  padding-bottom: 16px;
   border-top: 1px solid #E2E8F0;
   gap: 24px;
   flex-wrap: wrap;
@@ -5980,8 +6113,8 @@ html.lenis, html.lenis body {
 
 .footer-fina-copy-text {
   font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 13.5px;
-  color: var(--text-secondary, #5C6E78);
+  font-size: 13px;
+  color: #64748B;
 }
 
 .footer-fina-legal-links {
@@ -5989,13 +6122,70 @@ html.lenis, html.lenis body {
   align-items: center;
   gap: 24px;
   font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 13.5px;
+  font-size: 13px;
 }
 
 .footer-fina-legal-links a {
-  color: var(--text-secondary, #5C6E78);
+  color: #64748B;
   text-decoration: none;
   transition: color 0.25s ease;
+}
+
+.footer-fina-legal-links a:hover {
+  color: var(--navy-900, #0B2B38);
+}
+
+/* FOOTER BOTTOM NAVY BLUE TAPE MARQUEE BANNER */
+.footer-marquee-tape {
+  background-color: var(--navy-900, #0B2B38);
+  color: #FFFFFF;
+  padding: 14px 0;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-display, 'Red Hat Display', sans-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  user-select: none;
+  margin-top: 36px !important;
+  margin-bottom: 0 !important;
+  display: block;
+}
+
+.marquee-tape-track {
+  display: flex;
+  width: max-content;
+  animation: tapeMarqueeScroll 28s linear infinite;
+}
+
+.footer-marquee-tape:hover .marquee-tape-track {
+  animation-play-state: paused;
+}
+
+.marquee-tape-content {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-right: 24px;
+  white-space: nowrap;
+}
+
+.tape-dot {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+@keyframes tapeMarqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .footer-fina-legal-links a:hover {
@@ -6206,5 +6396,36 @@ html.lenis, html.lenis body {
   }
   .testimonial-stage-col {
     padding: 36px 28px;
+  }
+}
+
+/* DESKTOP CONTENT ALIGNMENT — mirrors the footer content boundary. */
+@media (min-width: 992px) {
+  :root {
+    --desktop-content-max: 1320px;
+    --desktop-content-gutter: 32px;
+  }
+
+  .container,
+  .hero-container,
+  .closing-cta-container,
+  .footer-fina-container {
+    width: 100%;
+    max-width: var(--desktop-content-max);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--desktop-content-gutter);
+    padding-right: var(--desktop-content-gutter);
+  }
+
+  .poster-carousel-track {
+    padding-left: max(
+      var(--desktop-content-gutter),
+      calc((100vw - var(--desktop-content-max)) / 2 + var(--desktop-content-gutter))
+    );
+    padding-right: max(
+      var(--desktop-content-gutter),
+      calc((100vw - var(--desktop-content-max)) / 2 + var(--desktop-content-gutter))
+    );
   }
 }
