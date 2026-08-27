@@ -180,7 +180,7 @@ function initHeroSlider() {
   const visualFrame = document.getElementById('heroVisualFrame');
   const slides = document.querySelectorAll('.hero-slide');
   const indicatorSteps = document.querySelectorAll('.indicator-step');
-  
+
   if (!visualFrame || slides.length === 0) return;
 
   let currentSlide = 0;
@@ -240,7 +240,7 @@ function initHeroSlider() {
     if (prefersReducedMotion) return;
 
     progressStartTime = Date.now();
-    
+
     if (progressInterval) clearInterval(progressInterval);
     progressInterval = setInterval(() => {
       if (isPaused) return;
@@ -310,7 +310,7 @@ function initHeroSlider() {
    -------------------------------------------------------------------------- */
 function initHeroParallax() {
   const proofPanel = document.getElementById('heroProofPanel');
-  
+
   if (window.innerWidth <= 840 || !proofPanel) return; // Disable parallax on mobile
 
   window.addEventListener('scroll', () => {
@@ -829,7 +829,7 @@ function initServiceExplorer() {
 
   const switcherBtns = document.querySelectorAll('.service-switcher-btn');
   const railStrips = document.querySelectorAll('.service-rail-strip');
-  
+
   const tagEl = document.getElementById('serviceActiveTag');
   const headlineEl = document.getElementById('serviceActiveHeadline');
   const descEl = document.getElementById('serviceActiveDesc');
@@ -925,7 +925,7 @@ function initServiceExplorer() {
       if (headlineEl) headlineEl.textContent = data.headline;
       if (descEl) descEl.textContent = data.description;
       if (contextTagsEl) {
-        contextTagsEl.innerHTML = data.contextTags.map((t, i) => 
+        contextTagsEl.innerHTML = data.contextTags.map((t, i) =>
           `<span class="context-tag">${t}</span>${i < data.contextTags.length - 1 ? '<span class="context-tag-dot">•</span>' : ''}`
         ).join('');
       }
@@ -954,7 +954,7 @@ function initServiceExplorer() {
     });
 
     const currentCopyElements = [tagEl, headlineEl, descEl, contextTagsEl, ctaEl].filter(Boolean);
-    
+
     // 1. Fade out copy
     tl.to(currentCopyElements, {
       y: -18,
@@ -990,7 +990,7 @@ function initServiceExplorer() {
       if (headlineEl) headlineEl.textContent = data.headline;
       if (descEl) descEl.textContent = data.description;
       if (contextTagsEl) {
-        contextTagsEl.innerHTML = data.contextTags.map((t, i) => 
+        contextTagsEl.innerHTML = data.contextTags.map((t, i) =>
           `<span class="context-tag">${t}</span>${i < data.contextTags.length - 1 ? '<span class="context-tag-dot">•</span>' : ''}`
         ).join('');
       }
@@ -1078,8 +1078,8 @@ function initServiceExplorer() {
     });
 
     if (eyebrow) {
-      entranceTl.fromTo(eyebrow, 
-        { opacity: 0, y: 12 }, 
+      entranceTl.fromTo(eyebrow,
+        { opacity: 0, y: 12 },
         { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0
       );
     }
@@ -1137,7 +1137,7 @@ function initCampaignPosterGallery() {
 
   // 1. Initial Stagger Entrance Animation with GSAP ScrollTrigger
   if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-    gsap.fromTo(cards, 
+    gsap.fromTo(cards,
       { y: 50, opacity: 0 },
       {
         y: 0,
@@ -1330,7 +1330,7 @@ function initShowcaseScroll() {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const view = btn.getAttribute('data-view');
-        
+
         toggleBtns.forEach(b => b.classList.remove('is-active'));
         btn.classList.add('is-active');
 
@@ -1348,7 +1348,7 @@ function initShowcaseScroll() {
   // UI state update (counter numbers + dot indicators)
   function updateActiveUI(idx) {
     currentIndex = Math.min(Math.max(idx, 0), totalCards - 1);
-    
+
     if (counterActive) {
       counterActive.textContent = `0${currentIndex + 1}`;
     }
@@ -1456,12 +1456,12 @@ function initShowcaseScroll() {
 
   function jumpToCard(index) {
     updateActiveUI(index);
-    
+
     if (scrollTimeline && scrollTimeline.scrollTrigger) {
       const st = scrollTimeline.scrollTrigger;
       const stepProgress = index / (totalCards - 1);
       const targetScroll = st.start + (st.end - st.start) * stepProgress;
-      
+
       if (window.lenis) {
         window.lenis.scrollTo(targetScroll, { duration: 0.8 });
       } else {
@@ -1714,7 +1714,7 @@ function initCaseStudiesGallery() {
   // Reveal once, then release inline transforms so active/neighbor card states
   // remain owned by CSS during scrolling and pointer interaction.
   if (!prefersReducedMotion && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-    gsap.fromTo(cards, 
+    gsap.fromTo(cards,
       { y: 40, opacity: 0 },
       {
         y: 0,
@@ -2048,61 +2048,49 @@ function initEditorialStoryMotion() {
    -------------------------------------------------------------------------- */
 function initElectionFooterSystem() {
   const footer = document.getElementById('siteFooter');
-  const closingCta = footer?.querySelector('.footer-cta-card-modern, .footer-closing-cta');
-  const footerCore = footer?.querySelector('.footer-white-core, .footer-core');
-  const footerBase = footer?.querySelector('.footer-white-base, .footer-base');
-
-  if (!footer || !closingCta || typeof gsap === 'undefined') return;
+  if (!footer || typeof gsap === 'undefined') return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
 
-  const revealGroup = (items, trigger, options = {}) => {
-    if (!items.length) return;
+  const topGrid = footer.querySelector('.footer-fina-top-grid');
+  const bottomBar = footer.querySelector('.footer-fina-bottom-bar');
 
-    if (prefersReducedMotion || typeof ScrollTrigger === 'undefined') {
-      gsap.set(items, { opacity: 1, y: 0 });
-      return;
-    }
+  if (prefersReducedMotion || typeof ScrollTrigger === 'undefined') return;
 
-    gsap.fromTo(items,
-      { opacity: 0, y: options.distance || 20 },
+  if (topGrid) {
+    gsap.fromTo(topGrid,
+      { opacity: 0, y: 24 },
       {
         opacity: 1,
         y: 0,
-        duration: options.duration || 0.7,
-        stagger: options.stagger || 0.06,
+        duration: 0.8,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
-          trigger,
-          start: options.start || 'top 90%',
+          trigger: topGrid,
+          start: 'top 92%',
           once: true
         }
       }
     );
-  };
+  }
 
-  revealGroup(
-    Array.from(closingCta.querySelectorAll('[data-footer-reveal]')),
-    closingCta,
-    { distance: 24, duration: 0.8, stagger: 0.1 }
-  );
-
-  if (footerCore) {
-    revealGroup(
-      Array.from(footerCore.querySelectorAll('[data-footer-reveal]')),
-      footerCore,
-      { distance: 20, duration: 0.7, stagger: 0.06, start: 'top 92%' }
+  if (bottomBar) {
+    gsap.fromTo(bottomBar,
+      { opacity: 0, y: 16 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: bottomBar,
+          start: 'top 96%',
+          once: true
+        }
+      }
     );
   }
-
-  if (footerBase) {
-    revealGroup([footerBase], footerBase, {
-      distance: 14,
-      duration: 0.6,
-      start: 'top 95%'
-    });
-  }
-
 }
