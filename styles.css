@@ -6147,300 +6147,221 @@ html.lenis, html.lenis body {
 }
 
 /* ==========================================================================
-   SECTION 11 — SITE FOOTER (FINA-INSPIRED WHITE BACKGROUND FORMAT)
+   SECTION 11 — SITE FOOTER (HIGH-END BRANDED CLINICAL UI CONCEPT)
    ========================================================================== */
-.site-footer-fina {
-  background-color: #FFFFFF;
-  color: var(--navy-900, #0B2B38);
-  padding: 88px 0 0 0;
+.site-footer-cline {
+  background-color: #FAFAFA;
+  color: #111111;
   position: relative;
   overflow: hidden;
-  border-top: 1px solid #E2E8F0;
-  box-shadow: none !important;
-  margin: 0 !important;
-}
-
-.footer-fina-container {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 0 32px;
-}
-
-/* TOP MAIN SECTION GRID */
-.footer-fina-top-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 1.4fr;
-  gap: 80px;
-  padding-bottom: 56px;
-}
-
-/* LEFT COLUMN: HEADLINE, SUBTEXT & SOCIAL ICONS */
-.footer-fina-left-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.footer-fina-brand-logo {
-  font-family: var(--font-display, 'Red Hat Display', sans-serif);
-  font-size: clamp(32px, 3.6vw, 44px);
-  font-weight: 800;
-  color: var(--navy-900, #0B2B38);
-  text-decoration: none;
-  letter-spacing: -0.02em;
-  display: inline-block;
-  margin-bottom: 16px;
-  transition: color 0.25s ease;
-}
-
-.footer-fina-brand-logo:hover {
-  color: var(--brand-red, #CF2027);
-}
-
-.footer-fina-subline {
-  font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--text-secondary, #5C6E78);
-  margin-bottom: 28px;
-  max-width: 440px;
-}
-
-/* SOCIAL MEDIA ICONS ROW */
-.footer-fina-social-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.fina-social-link {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  color: var(--navy-900, #0B2B38);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.25s ease;
-  box-shadow: none !important;
-}
-
-.fina-social-link:hover {
-  background: var(--navy-900, #0B2B38);
-  color: #FFFFFF;
-  border-color: var(--navy-900, #0B2B38);
-  transform: translateY(-2px);
-}
-
-.footer-fina-region {
-  font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--text-secondary, #5C6E78);
-}
-
-/* RIGHT NAVIGATION COLUMNS GRID */
-.footer-fina-nav-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 36px;
-}
-
-.footer-fina-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.footer-fina-col-title {
-  font-family: var(--font-display, 'Red Hat Display', sans-serif);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #475569;
-  margin-bottom: 18px;
-}
-
-.footer-fina-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.footer-fina-list a {
-  font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 13px;
-  font-weight: 500;
-  color: #64748B;
-  text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
-  display: inline-block;
-}
-
-.footer-fina-list a:hover {
-  color: var(--navy-900, #0B2B38);
-  transform: translateX(3px);
-}
-
-/* BOTTOM BAR (FINA STYLE) */
-.footer-fina-bottom-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 24px;
-  padding-bottom: 16px;
-  border-top: 1px solid #E2E8F0;
-  gap: 24px;
-  flex-wrap: wrap;
-}
-
-.footer-fina-brand-lockup {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-.footer-fina-logo {
-  font-family: var(--font-display, 'Red Hat Display', sans-serif);
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--navy-900, #0B2B38);
-  text-decoration: none;
-  letter-spacing: -0.02em;
-  transition: color 0.25s ease;
-}
-
-.footer-fina-logo:hover {
-  color: var(--brand-red, #CF2027);
-}
-
-.footer-fina-copy-text {
-  font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 13px;
-  color: #64748B;
-}
-
-.footer-fina-legal-links {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: 13px;
-}
-
-.footer-fina-legal-links a {
-  color: #64748B;
-  text-decoration: none;
-  transition: color 0.25s ease;
-}
-
-.footer-fina-legal-links a:hover {
-  color: var(--navy-900, #0B2B38);
-}
-
-/* FOOTER BOTTOM NAVY BLUE TAPE MARQUEE BANNER */
-.footer-marquee-tape {
-  background-color: var(--navy-900, #0B2B38);
-  color: #FFFFFF;
-  padding: 14px 0;
-  overflow: hidden;
-  position: relative;
   width: 100%;
-  box-sizing: border-box;
-  font-family: var(--font-display, 'Red Hat Display', sans-serif);
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.01em;
-  text-transform: none;
-  user-select: none;
-  margin-top: 36px !important;
-  margin-bottom: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+/* TOP NEON LIME ACCENT BAR */
+.footer-cline-top-bar {
+  height: 14px;
+  width: 100%;
+  background-color: #D4FF00;
   display: block;
 }
 
-.marquee-tape-track {
+.footer-cline-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 64px 48px 0 48px;
+  box-sizing: border-box;
   display: flex;
-  width: max-content;
-  animation: tapeMarqueeScroll 28s linear infinite;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-.footer-marquee-tape:hover .marquee-tape-track {
-  animation-play-state: paused;
+/* TOP CONTENT GRID: LEFT SOCIAL & LEGAL / RIGHT LOCATIONS */
+.footer-cline-content-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  width: 100%;
 }
 
-.marquee-tape-content {
+/* LEFT SECTION: LOGO, SOCIALS & LEGAL LINKS */
+.footer-cline-left-section {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.footer-cline-brand-row {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding-right: 24px;
+}
+
+.footer-cline-brand-logo {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.cline-footer-logo-img {
+  height: 38px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  filter: brightness(0);
+  display: block;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.footer-cline-brand-logo:hover .cline-footer-logo-img {
+  opacity: 0.75;
+  transform: scale(1.02);
+}
+
+.footer-cline-socials {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.cline-social-icon {
+  color: #111111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cline-social-icon:hover {
+  opacity: 0.65;
+  transform: translateY(-2px);
+}
+
+.footer-cline-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 13.5px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.footer-cline-copy {
+  color: #888888;
+  font-weight: 500;
+}
+
+.footer-cline-legal-link {
+  color: #111111;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.footer-cline-legal-link:hover {
+  opacity: 0.6;
+}
+
+/* RIGHT SECTION: LOCATION COLUMNS */
+.footer-cline-right-section {
+  display: flex;
+  gap: 80px;
+}
+
+.footer-cline-location-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cline-location-title {
+  font-family: var(--font-display, 'Red Hat Display', sans-serif);
+  font-size: 15px;
+  font-weight: 800;
+  color: #111111;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.cline-location-address {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #777777;
+  font-weight: 400;
+  margin: 0;
+}
+
+.cline-phone-link {
+  color: #777777;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.cline-phone-link:hover {
+  color: #111111;
+}
+
+/* GIANT BOTTOM BRAND WORDMARK */
+.footer-cline-wordmark-wrap {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 48px;
+  line-height: 0.72;
+  text-align: center;
+  user-select: none;
+  display: flex;
+  justify-content: center;
+}
+
+.footer-cline-giant-text {
+  font-family: var(--font-display, 'Red Hat Display', sans-serif);
+  font-size: clamp(6.5rem, 24.5vw, 36rem);
+  font-weight: 900;
+  color: #000000;
+  letter-spacing: -0.055em;
+  line-height: 0.75;
+  display: block;
+  transform: translateY(4%);
   white-space: nowrap;
 }
 
-.tape-dot {
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 14px;
+.giant-dot {
+  display: inline-block;
 }
 
-@keyframes tapeMarqueeScroll {
-  from {
-    transform: translateX(0);
+/* RESPONSIVE STYLES */
+@media (max-width: 992px) {
+  .footer-cline-container {
+    padding: 48px 32px 0 32px;
   }
-  to {
-    transform: translateX(-50%);
+  .footer-cline-content-grid {
+    flex-direction: column;
+    gap: 40px;
   }
-}
-
-.footer-fina-legal-links a:hover {
-  color: var(--navy-900, #0B2B38);
-}
-
-/* RESPONSIVE BREAKPOINTS FOR FINA FOOTER */
-@media (max-width: 1024px) {
-  .footer-fina-top-grid {
-    grid-template-columns: 1fr;
+  .footer-cline-right-section {
     gap: 48px;
   }
-  .footer-fina-nav-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 28px;
-  }
 }
 
-@media (max-width: 768px) {
-  .footer-fina-nav-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 36px 24px;
+@media (max-width: 600px) {
+  .footer-cline-container {
+    padding: 36px 20px 0 20px;
   }
-}
-
-@media (max-width: 576px) {
-  .site-footer-fina {
-    padding: 60px 0 32px 0;
-  }
-  .footer-fina-container {
-    padding: 0 20px;
-  }
-  .footer-fina-nav-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .footer-fina-bottom-bar {
+  .footer-cline-meta-row {
     flex-direction: column;
     align-items: flex-start;
-    gap: 18px;
+    gap: 12px;
   }
-  .footer-fina-legal-links {
-    flex-wrap: wrap;
-    gap: 16px;
+  .footer-cline-right-section {
+    flex-direction: column;
+    gap: 28px;
+  }
+  .footer-cline-giant-text {
+    font-size: clamp(4rem, 23vw, 12rem);
   }
 }
 
