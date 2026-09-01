@@ -374,6 +374,14 @@ function initModalsAndDrawers() {
     if (!quoteTrigger) return;
     e.preventDefault();
     openDialog(quoteModal, quoteTrigger, true, closeQuoteBtn);
+
+    const quoteProductSelect = document.getElementById('quoteProduct');
+    if (quoteProductSelect) {
+      const selectedProduct = quoteTrigger.dataset.product || quoteTrigger.closest('[data-product]')?.dataset.product;
+      if (selectedProduct && Array.from(quoteProductSelect.options).some(opt => opt.value === selectedProduct)) {
+        quoteProductSelect.value = selectedProduct;
+      }
+    }
   });
 
   if (closeQuoteBtn) {
@@ -610,19 +618,26 @@ function initHeaderScrollState() {
   if (!header) return;
 
   let lastScrollY = window.scrollY;
+  const delta = 5;
 
   function handleScroll() {
     const currentScrollY = window.scrollY;
 
-    if (currentScrollY > 40) {
+    if (currentScrollY > 30) {
       header.classList.add('is-scrolled');
     } else {
       header.classList.remove('is-scrolled');
     }
 
-    if (currentScrollY > lastScrollY && currentScrollY > 120) {
+    const nav = document.getElementById('primaryNavigation');
+    const megaItem = document.querySelector('.nav-item-has-mega');
+    const isMenuOpen = (nav && nav.classList.contains('is-mobile-open')) || (megaItem && megaItem.classList.contains('is-open'));
+
+    if (Math.abs(lastScrollY - currentScrollY) <= delta) return;
+
+    if (currentScrollY > 100 && currentScrollY > lastScrollY && !isMenuOpen) {
       header.classList.add('header-hidden');
-    } else if (currentScrollY < lastScrollY) {
+    } else if (currentScrollY < lastScrollY || currentScrollY <= 100) {
       header.classList.remove('header-hidden');
     }
 
@@ -653,6 +668,7 @@ function initMobileNavigation() {
       const megaItem = navigation.querySelector('.nav-item-has-mega');
       const megaTrigger = document.getElementById('productsMenuTrigger');
       megaItem?.classList.remove('is-open');
+      megaTrigger?.classList.remove('active');
       megaTrigger?.setAttribute('aria-expanded', 'false');
     }
   };
@@ -729,13 +745,263 @@ function initServiceExplorer() {
   const section = document.getElementById('service-finder');
   if (!section) return;
 
-  const cards = section.querySelectorAll('.bento-card');
+  const switcherBtns = document.querySelectorAll('.service-switcher-btn');
+  const railStrips = document.querySelectorAll('.service-rail-strip');
+  
+  const tagEl = document.getElementById('serviceActiveTag');
+  const headlineEl = document.getElementById('serviceActiveHeadline');
+  const descEl = document.getElementById('serviceActiveDesc');
+  const contextTagsEl = document.getElementById('serviceActiveContextTags');
+  const ctaEl = document.getElementById('serviceActiveCta');
+  const imgEl = document.getElementById('serviceActiveImg');
+  const imgContainer = document.querySelector('.service-image-container');
+
+  // Service Data Registry (4 Core Categories)
+  const services = [
+    {
+      index: "01",
+      tag: "01 / BUSINESS",
+      title: "BUSINESS SIGNS",
+      railLabel: "BUSINESS",
+      headline: "Signs that put your business out front.",
+      description: "Storefront, directional and promotional signage made for everyday visibility.",
+      contextTags: ["Storefront", "Directional", "Promotional"],
+      ctaLabelOnly: "View Business Signs",
+      href: "#product-universe",
+      isModal: false,
+      image: "assets/images/storefront.png",
+      alt: "Business Signage Storefront"
+    },
+    {
+      index: "02",
+      tag: "02 / YARD",
+      title: "YARD SIGNS",
+      railLabel: "YARD",
+      headline: "Get the message onto the street.",
+      description: "Lawn and Coroplast signs for real estate, contractors, campaigns and local events.",
+      contextTags: ["Real Estate", "Campaigns", "Events"],
+      ctaLabelOnly: "View Yard Signs",
+      href: "#product-universe",
+      isModal: false,
+      image: "assets/images/hero_lawn.png",
+      alt: "Yard & Lawn Signs"
+    },
+    {
+      index: "03",
+      tag: "03 / STICKERS",
+      title: "STICKERS",
+      railLabel: "STICKERS",
+      headline: "Your brand, wherever it sticks.",
+      description: "Custom vinyl stickers, decals and labels cut and printed around your artwork.",
+      contextTags: ["Vinyl Decals", "Die-Cut", "Labels"],
+      ctaLabelOnly: "Shop Stickers",
+      href: "#product-universe",
+      isModal: false,
+      image: "assets/images/hero_stickers.png",
+      alt: "Stickers and Decals"
+    },
+    {
+      index: "04",
+      tag: "04 / DISPLAYS",
+      title: "DISPLAYS",
+      railLabel: "DISPLAYS",
+      headline: "Make the room notice you.",
+      description: "Banners and portable displays made for events, retail spaces and promotions.",
+      contextTags: ["Roll-Up Banners", "Trade Show", "Retail"],
+      ctaLabelOnly: "View Displays",
+      href: "#product-universe",
+      isModal: false,
+      image: "assets/images/hero_banner.png",
+      alt: "Banners and Displays"
+    }
+  ];
+
+  let activeIndex = 0;
+  let isAnimating = false;
+
+  function updateControlsUI(index) {
+    switcherBtns.forEach((btn, idx) => {
+      btn.classList.toggle('active', idx === index);
+    });
+
+    railStrips.forEach((strip, idx) => {
+      strip.classList.toggle('active', idx === index);
+    });
+  }
+
+  function setActiveCategory(targetIndex, force = false) {
+    if ((targetIndex === activeIndex && !force) || isAnimating) return;
+    isAnimating = true;
+
+    const data = services[targetIndex];
+    activeIndex = targetIndex;
+
+    updateControlsUI(targetIndex);
+
+    if (typeof gsap === 'undefined') {
+      if (tagEl) tagEl.textContent = data.tag;
+      if (headlineEl) headlineEl.textContent = data.headline;
+      if (descEl) descEl.textContent = data.description;
+      if (contextTagsEl) {
+        contextTagsEl.innerHTML = data.contextTags.map((t, i) => 
+          `<span class="context-tag">${t}</span>${i < data.contextTags.length - 1 ? '<span class="context-tag-dot">•</span>' : ''}`
+        ).join('');
+      }
+      if (ctaEl) {
+        const label = ctaEl.querySelector('.cta-label');
+        if (label) label.textContent = data.ctaLabelOnly;
+        ctaEl.setAttribute('href', data.href);
+        if (data.isModal) {
+          ctaEl.classList.add('btn-trigger-quote');
+        } else {
+          ctaEl.classList.remove('btn-trigger-quote');
+        }
+      }
+      if (imgEl) {
+        imgEl.src = data.image;
+        imgEl.alt = data.alt;
+      }
+      isAnimating = false;
+      return;
+    }
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        isAnimating = false;
+      }
+    });
+
+    const currentCopyElements = [tagEl, headlineEl, descEl, contextTagsEl, ctaEl].filter(Boolean);
+    
+    // 1. Fade out copy
+    tl.to(currentCopyElements, {
+      y: -18,
+      opacity: 0,
+      duration: 0.25,
+      ease: 'power2.in',
+      stagger: 0.02
+    }, 0);
+
+    // 2. Reveal Image
+    let newImg = document.createElement('img');
+    newImg.src = data.image;
+    newImg.alt = data.alt;
+    newImg.className = 'service-active-img new-incoming-img';
+    newImg.style.position = 'absolute';
+    newImg.style.inset = '0';
+    newImg.style.width = '100%';
+    newImg.style.height = '100%';
+    newImg.style.objectFit = 'cover';
+    newImg.style.zIndex = '2';
+    
+    gsap.set(newImg, {
+      clipPath: 'inset(0 0 0 100%)',
+      scale: 1.04
+    });
+
+    if (imgContainer) {
+      imgContainer.appendChild(newImg);
+    }
+
+    tl.to(newImg, {
+      clipPath: 'inset(0 0 0 0%)',
+      scale: 1,
+      duration: 0.65,
+      ease: 'power3.inOut',
+      onComplete: () => {
+        if (imgEl) {
+          imgEl.src = data.image;
+          imgEl.alt = data.alt;
+        }
+        if (newImg && newImg.parentNode) {
+          newImg.parentNode.removeChild(newImg);
+        }
+      }
+    }, 0.15);
+
+    // 3. Update copy text values mid-timeline
+    tl.add(() => {
+      if (tagEl) tagEl.textContent = data.tag;
+      if (headlineEl) headlineEl.textContent = data.headline;
+      if (descEl) descEl.textContent = data.description;
+      if (contextTagsEl) {
+        contextTagsEl.innerHTML = data.contextTags.map((t, i) => 
+          `<span class="context-tag">${t}</span>${i < data.contextTags.length - 1 ? '<span class="context-tag-dot">•</span>' : ''}`
+        ).join('');
+      }
+      if (ctaEl) {
+        const label = ctaEl.querySelector('.cta-label');
+        if (label) label.textContent = data.ctaLabelOnly;
+        ctaEl.setAttribute('href', data.href);
+        if (data.isModal) {
+          ctaEl.classList.add('btn-trigger-quote');
+          ctaEl.onclick = null;
+        } else {
+          ctaEl.classList.remove('btn-trigger-quote');
+          ctaEl.onclick = null;
+        }
+      }
+      gsap.set(currentCopyElements, { y: 24, opacity: 0 });
+    }, 0.28);
+
+    // 4. Reveal Copy with stagger
+    tl.to(currentCopyElements, {
+      y: 0,
+      opacity: 1,
+      duration: 0.45,
+      ease: 'power3.out',
+      stagger: 0.05
+    }, 0.32);
+  }
+
+  // Auto-advance Timer Setup (every 4.5 seconds)
+  let autoTimer = null;
+  const autoInterval = 4500;
+
+  function startAutoTimer() {
+    stopAutoTimer();
+    autoTimer = setInterval(() => {
+      const nextIndex = (activeIndex + 1) % services.length;
+      setActiveCategory(nextIndex);
+    }, autoInterval);
+  }
+
+  function stopAutoTimer() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  // Pause timer when mouse hovers over showcase panel
+  const showcasePanelEl = document.getElementById('serviceShowcasePanel');
+  if (showcasePanelEl) {
+    showcasePanelEl.addEventListener('mouseenter', stopAutoTimer);
+    showcasePanelEl.addEventListener('mouseleave', startAutoTimer);
+  }
+
+  switcherBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const catIndex = parseInt(btn.getAttribute('data-category'), 10);
+      setActiveCategory(catIndex);
+      startAutoTimer();
+    });
+  });
+
+  railStrips.forEach((strip) => {
+    strip.addEventListener('click', () => {
+      const catIndex = parseInt(strip.getAttribute('data-category'), 10);
+      setActiveCategory(catIndex);
+      startAutoTimer();
+    });
+  });
 
   if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
 
     const headingLines = section.querySelectorAll('.heading-line');
     const rightCopy = section.querySelector('.service-intro-right');
+    const showcasePanel = section.querySelector('.service-showcase-panel');
 
     const entranceTl = gsap.timeline({
       scrollTrigger: {
@@ -761,14 +1027,17 @@ function initServiceExplorer() {
       );
     }
 
-    if (cards.length > 0) {
-      entranceTl.fromTo(cards,
-        { y: 40, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.12 },
-        0.3
+    if (showcasePanel) {
+      entranceTl.fromTo(showcasePanel,
+        { clipPath: 'inset(0 0 100% 0)' },
+        { clipPath: 'inset(0 0 0% 0)', duration: 0.95, ease: 'power3.inOut' },
+        0.4
       );
     }
   }
+
+  updateControlsUI(0);
+  startAutoTimer();
 }
 
 /* --------------------------------------------------------------------------

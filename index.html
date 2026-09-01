@@ -173,8 +173,20 @@
     </div>
   </header>
 
-  <!-- SECTION 01 — HERO (COMPACT EDITORIAL PRINT STUDIO COMPOSITION) -->
+  <!-- SECTION 01 — HERO (FULL 100VH VIDEO BACKGROUND COVER) -->
   <section class="hero-section" id="hero">
+    <!-- FULL 100VH BACKGROUND VIDEO COVER -->
+    <div class="hero-video-bg-wrapper">
+      <div class="hero-video-overlay"></div>
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/DU7PuFOc3gQ?autoplay=1&mute=1&loop=1&playlist=DU7PuFOc3gQ&controls=0&showinfo=0&rel=0&iv_load_policy=3&cc_load_policy=0&modestbranding=1&enablejsapi=1&playsinline=1&disablekb=1&fs=0&autohide=1"
+        title="AnySigns Commercial Printing Showcase Video"
+        class="hero-youtube-iframe"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+
     <div class="hero-container">
 
       <!-- TOP TEXT & PROOF GRID -->
@@ -195,7 +207,7 @@
           <!-- Primary Metric: Years in Print -->
           <div class="proof-block proof-primary">
             <div class="proof-num-wrap">
-              <span class="proof-num-val" id="proofCounter">0</span><span class="proof-num-plus">+</span>
+              <span class="proof-num-val" id="proofCounter">25</span><span class="proof-num-plus">+</span>
             </div>
             <div class="proof-sub">Years of Master Craftsman Printing</div>
           </div>
@@ -216,13 +228,6 @@
           <div class="proof-block proof-tertiary">
             <div class="proof-google-review">
               <div class="google-review-header">
-                <!-- <svg class="google-logo-icon" width="20" height="20" viewBox="0 0 24 24">
-                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                  <path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z"/>
-                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-                </svg> -->
-                <!-- <span class="google-review-title">Google Reviews</span> -->
               </div>
               <div class="google-review-score-row">
                 <span class="google-score-num">4.9</span>
@@ -241,20 +246,6 @@
             </span>
           </a>
         </aside>
-      </div>
-
-      <!-- BOTTOM VISUAL VIDEO FRAME -->
-      <div class="hero-visual-frame" id="heroVisualFrame">
-        <div class="hero-video-wrapper">
-          <div class="hero-video-overlay"></div>
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/DU7PuFOc3gQ?autoplay=1&mute=1&loop=1&playlist=DU7PuFOc3gQ&controls=0&showinfo=0&rel=0&iv_load_policy=3&modestbranding=1&enablejsapi=1&playsinline=1&disablekb=1&fs=0&autohide=1"
-            title="AnySigns Commercial Printing Showcase Video"
-            class="hero-youtube-iframe"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowfullscreen>
-          </iframe>
-        </div>
       </div>
 
     </div>
@@ -285,116 +276,67 @@
         </div>
       </div>
 
-      <!-- BENTO GRID SHOWCASE (REFINED DESIGN SYSTEM UI) -->
-      <div class="bento-service-grid" id="bentoServiceGrid">
-
-        <!-- CARD 01: BUSINESS SIGNS (Top Left - Soft Sky Navy Card) -->
-        <article class="bento-card bento-card-sky bento-span-2">
-          <div class="bento-card-content">
-            <h3 class="bento-card-title">Storefront & Business Signs</h3>
-            <p class="bento-card-text">
-              Boosts daily foot traffic by up to 38% with high-impact signage.
-            </p>
-            <div class="bento-results-row">
-              <span class="bento-result-chip">⚡ 24-48h Express</span>
-              <span class="bento-result-chip">99.4% On-Time</span>
-            </div>
+      <!-- 03 & 04 — MAIN SERVICE SHOWCASE -->
+      <div class="service-showcase-panel" id="serviceShowcasePanel">
+        
+        <!-- LEFT COLLAPSED RAILS (4 Service vertical strips) -->
+        <div class="service-rails-sidebar" id="serviceRailsSidebar">
+          <div class="service-rail-strip active" data-category="0">
+            <span class="rail-index">01</span>
+            <span class="rail-title">BUSINESS</span>
           </div>
-          <div class="bento-card-footer">
-            <a href="#product-universe" class="bento-card-link">
-              <span>View Business Signs</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
+          <div class="service-rail-strip" data-category="1">
+            <span class="rail-index">02</span>
+            <span class="rail-title">YARD</span>
+          </div>
+          <div class="service-rail-strip" data-category="2">
+            <span class="rail-index">03</span>
+            <span class="rail-title">STICKERS</span>
+          </div>
+          <div class="service-rail-strip" data-category="3">
+            <span class="rail-index">04</span>
+            <span class="rail-title">DISPLAYS</span>
+          </div>
+        </div>
+
+        <!-- ACTIVE SERVICE CONTENT AREA -->
+        <div class="service-active-content" id="serviceActiveContent">
+          <div class="service-tag-row">
+            <span class="service-tag" id="serviceActiveTag">01 / BUSINESS</span>
+          </div>
+          
+          <h3 class="service-active-headline" id="serviceActiveHeadline">
+            Signs that put your business out front.
+          </h3>
+          
+          <p class="service-active-desc" id="serviceActiveDesc">
+            Storefront, directional and promotional signage made for everyday visibility.
+          </p>
+
+          <div class="service-context-tag-row" id="serviceActiveContextTags">
+            <span class="context-tag">Storefront</span>
+            <span class="context-tag-dot">•</span>
+            <span class="context-tag">Directional</span>
+            <span class="context-tag-dot">•</span>
+            <span class="context-tag">Promotional</span>
+          </div>
+
+          <div class="service-cta-wrapper">
+            <a href="#product-universe" class="service-editorial-cta" id="serviceActiveCta">
+              <span class="cta-label">View Business Signs</span>
+              <svg class="cta-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 8h10M9 4l4 4-4 4"/>
               </svg>
             </a>
           </div>
-        </article>
+        </div>
 
-        <!-- CARD 02: YARD SIGNS (Top Right - Soft Royal Indigo Card with Modern Product Preview) -->
-        <article class="bento-card bento-card-indigo bento-span-3">
-          <div class="bento-card-split">
-            <div class="bento-card-left">
-              <div class="bento-card-content">
-                <h3 class="bento-card-title">Yard & Coroplast Signs</h3>
-                <p class="bento-card-text">
-                  Generates 3x more local inquiries with weatherproof street visibility.
-                </p>
-                <div class="bento-results-row">
-                  <span class="bento-result-chip">🌧️ 100% Weatherproof</span>
-                  <span class="bento-result-chip">50k+ Printed</span>
-                </div>
-              </div>
-              <div class="bento-card-footer">
-                <a href="#product-universe" class="bento-card-link">
-                  <span>View Yard Signs</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="bento-card-right">
-              <div class="bento-product-frame frame-indigo">
-                <div class="bento-frame-badge">✓ Real Estate Grade</div>
-                <img src="assets/images/hero_lawn.png" alt="Yard & Lawn Signs" class="bento-product-img" loading="lazy" decoding="async">
-              </div>
-            </div>
+        <!-- ACTIVE SERVICE IMAGE AREA -->
+        <div class="service-active-image-wrap" id="serviceActiveImageWrap">
+          <div class="service-image-container">
+            <img src="assets/images/storefront.png" alt="Business Signage" class="service-active-img" id="serviceActiveImg" loading="lazy" decoding="async">
           </div>
-        </article>
-
-        <!-- CARD 03: STICKERS (Bottom Left - Deep Oceanic Navy Card with High-Precision Preview) -->
-        <article class="bento-card bento-card-navy bento-span-3">
-          <div class="bento-card-split">
-            <div class="bento-card-left">
-              <div class="bento-card-content">
-                <h3 class="bento-card-title">Custom Vinyl Stickers</h3>
-                <p class="bento-card-text">
-                  Turns packaging and products into high-converting mobile brand ads.
-                </p>
-                <div class="bento-results-row">
-                  <span class="bento-result-chip bento-chip-dark">✨ 1440 DPI HD</span>
-                  <span class="bento-result-chip bento-chip-dark">100k+ Delivered</span>
-                </div>
-              </div>
-              <div class="bento-card-footer">
-                <a href="#product-universe" class="bento-card-link">
-                  <span>Shop Custom Stickers</span>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="bento-card-right">
-              <div class="bento-product-frame frame-navy">
-                <div class="bento-frame-badge">✓ Die-Cut Vinyl</div>
-                <img src="assets/images/hero_stickers.png" alt="Custom Stickers & Decals" class="bento-product-img" loading="lazy" decoding="async">
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- CARD 04: DISPLAYS (Bottom Right - Soft Coral Red Card) -->
-        <article class="bento-card bento-card-coral bento-span-2">
-          <div class="bento-card-content">
-            <h3 class="bento-card-title">Event & Trade Show Banners</h3>
-            <p class="bento-card-text">
-              Doubles booth engagement and captures crowd focus at live events.
-            </p>
-            <div class="bento-results-row">
-              <span class="bento-result-chip">🏆 5-Year Frame</span>
-              <span class="bento-result-chip">98.9% Rating</span>
-            </div>
-          </div>
-          <div class="bento-card-footer">
-            <a href="#product-universe" class="bento-card-link">
-              <span>Explore Displays</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </a>
-          </div>
-        </article>
+        </div>
 
       </div>
 
@@ -444,7 +386,7 @@
                 <h3 class="poster-title">Get noticed<span class="text-accent-red">.</span></h3>
                 <p class="poster-impact-text">Storefront signage engineered to boost daily foot traffic by up to 38%.</p>
               </div>
-              <a href="#quoteModal" class="poster-cta btn-trigger-quote">
+              <a href="#quoteModal" class="poster-cta btn-trigger-quote" data-product="storefront">
                 <span>View Business Signs</span>
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 12L12 4M12 4H5M12 4V11"/>
@@ -463,7 +405,7 @@
                 <h3 class="poster-title">Own the street<span class="text-accent-red">.</span></h3>
                 <p class="poster-impact-text">Weatherproof lawn signs built to generate 3x more local inquiries.</p>
               </div>
-              <a href="#quoteModal" class="poster-cta btn-trigger-quote">
+              <a href="#quoteModal" class="poster-cta btn-trigger-quote" data-product="coroplast">
                 <span>View Yard Signs</span>
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 12L12 4M12 4H5M12 4V11"/>
@@ -482,10 +424,10 @@
                 <h3 class="poster-title">Stick with them<span class="text-accent-red">.</span></h3>
                 <p class="poster-impact-text">Die-cut stickers that turn every product into a mobile brand ad.</p>
               </div>
-              <a href="#quoteModal" class="poster-cta btn-trigger-quote">
+              <a href="#quoteModal" class="poster-cta btn-trigger-quote" data-product="stickers">
                 <span>Shop Stickers</span>
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 12L12 4M12 4H5M12 4V11"/>
+                  <path d="M4 12L12 4H5M12 4V11"/>
                 </svg>
               </a>
             </div>
@@ -501,7 +443,7 @@
                 <h3 class="poster-title">Take the room<span class="text-accent-red">.</span></h3>
                 <p class="poster-impact-text">Portable roll-up banners that double booth engagement at events.</p>
               </div>
-              <a href="#quoteModal" class="poster-cta btn-trigger-quote">
+              <a href="#quoteModal" class="poster-cta btn-trigger-quote" data-product="banners">
                 <span>View Displays</span>
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 12L12 4M12 4H5M12 4V11"/>
@@ -520,7 +462,7 @@
                 <h3 class="poster-title">Leave something behind<span class="text-accent-red">.</span></h3>
                 <p class="poster-impact-text">Tactile marketing print that increases brand recall by 4x.</p>
               </div>
-              <a href="#quoteModal" class="poster-cta btn-trigger-quote">
+              <a href="#quoteModal" class="poster-cta btn-trigger-quote" data-product="marketing">
                 <span>Shop Print</span>
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 12L12 4M12 4H5M12 4V11"/>
@@ -539,7 +481,7 @@
                 <h3 class="poster-title">Make your own<span class="text-accent-red">.</span></h3>
                 <p class="poster-impact-text">Bespoke print engineering tailored to your exact custom specs.</p>
               </div>
-              <a href="#quoteModal" class="poster-cta btn-trigger-quote">
+              <a href="#quoteModal" class="poster-cta btn-trigger-quote" data-product="custom">
                 <span>Get a Custom Quote</span>
                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 12L12 4M12 4H5M12 4V11"/>
@@ -1262,7 +1204,7 @@
 
   <!-- SECTION 11 — SITE FOOTER (HIGH-END BRANDED CLINICAL UI CONCEPT) -->
   <footer class="site-footer-cline" id="siteFooter" aria-label="AG Design and AnySigns site footer">
-    <!-- TOP LIME ACCENT BAR -->
+    <!-- TOP RED ACCENT BAR -->
     <div class="footer-cline-top-bar" aria-hidden="true"></div>
 
     <div class="footer-cline-container">
@@ -1330,11 +1272,11 @@
         </div>
 
       </div>
+    </div>
 
-      <!-- GIANT BOTTOM TYPOGRAPHY / BRAND WORDMARK -->
-      <div class="footer-cline-wordmark-wrap">
-        <span class="footer-cline-giant-text">AG DESIGN<span class="giant-dot text-accent-red">.</span></span>
-      </div>
+    <!-- GIANT BOTTOM TYPOGRAPHY / BRAND WORDMARK -->
+    <div class="footer-cline-wordmark-wrap">
+      <span class="footer-cline-giant-text">AG DESIGN<span class="giant-dot text-accent-red">.</span></span>
     </div>
   </footer>
   <!-- MODAL BACKDROP -->
